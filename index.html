@@ -1,211 +1,301 @@
-
-  <!DOCTYPE html>
-<html lang="tr">
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SONİX | Dijital Geliştirici & Teknolojist</title>
-    <!-- Tailwind CSS ve FontAwesome İkonları -->
+    <title>Kürdistan Tarihi Portalı</title>
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: '#ea580c',
+                            800: '#9a3412',
+                            900: '#7c2d12',
+                            950: '#431407',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        /* Arka plan için ufak bir neon parıltı efekti */
-        .neon-text {
-            text-shadow: 0 0 10px rgba(168, 85, 247, 0.6), 0 0 20px rgba(168, 85, 247, 0.4);
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        .font-serif-title {
+            font-family: 'Cinzel', serif;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
     </style>
 </head>
-<body class="bg-gray-950 text-gray-100 font-sans selection:bg-purple-600 selection:text-white">
+<body class="bg-stone-950 text-stone-200 selection:bg-brand-500 selection:text-white">
 
-    <!-- Header / Navigasyon -->
-    <header class="sticky top-0 z-50 backdrop-blur-md bg-gray-950/70 border-b border-gray-800">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-            <div class="text-2xl font-black tracking-widest text-purple-500 neon-text">
-                SONİX
+    <!-- Navigasyon Barı -->
+    <nav class="sticky top-0 z-50 bg-stone-950/90 backdrop-blur-md border-b border-stone-800/80 py-4 px-6 md:px-12 flex justify-between items-center">
+        <a href="#" class="text-xl font-bold tracking-wider text-brand-500 font-serif-title">SONİX <span class="text-stone-300">TARİH</span></a>
+        <div class="hidden md:flex space-x-6 text-sm font-medium">
+            <a href="#giris" class="hover:text-brand-500 transition-colors duration-200">Giriş</a>
+            <a href="#koken" class="hover:text-brand-500 transition-colors duration-200">Köken</a>
+            <a href="#antik" class="hover:text-brand-500 transition-colors duration-200">Antik Dönem</a>
+            <a href="#hanedanliklar" class="hover:text-brand-500 transition-colors duration-200">Hanedanlıklar</a>
+            <a href="#emirlikler" class="hover:text-brand-500 transition-colors duration-200">Klasik Emirlikler</a>
+            <a href="#dil-edebiyat" class="hover:text-brand-500 transition-colors duration-200">Dil & Edebiyat</a>
+            <a href="#serefname" class="hover:text-brand-500 transition-colors duration-200">Şerefname</a>
+        </div>
+    </nav>
+
+    <!-- Kahraman (Hero) Bölümü -->
+    <header id="giris" class="relative min-h-[85vh] flex items-center justify-center text-center px-4 bg-gradient-to-b from-stone-950 via-stone-900 to-stone-950 border-b border-stone-900">
+        <div class="max-w-4xl mx-auto space-y-6">
+            <span class="text-xs font-bold tracking-widest text-brand-500 uppercase bg-brand-500/10 px-3 py-1.5 rounded-full border border-brand-500/20">Geçmişten Günümüze</span>
+            <h1 class="text-4xl md:text-7xl font-extrabold text-white leading-tight font-serif-title tracking-wide">
+                Kürdistan Tarihi
+            </h1>
+            <p class="text-stone-400 text-base md:text-xl leading-relaxed max-w-2xl mx-auto">
+                Mezopotamya'nın en köklü halklarından birinin tarihine, medeniyet izlerine, hanedanlıklarına ve zengin kültürüne doğru derinlemesine bir yolculuk.
+            </p>
+            <div class="pt-6">
+                <a href="#koken" class="bg-brand-500 hover:bg-brand-600 text-white font-bold py-3.5 px-8 rounded-lg shadow-lg shadow-brand-500/20 transition-all duration-300 transform hover:-translate-y-0.5 inline-block">
+                    Keşfetmeye Başla
+                </a>
             </div>
-            <nav class="space-x-6 text-sm font-medium text-gray-400">
-                <a href="#home" class="hover:text-purple-400 transition-colors">Ana Sayfa</a>
-                <a href="#about" class="hover:text-purple-400 transition-colors">Hakkımda</a>
-                <a href="#projects" class="hover:text-purple-400 transition-colors">Projeler</a>
-                <a href="#contact" class="hover:text-purple-500 transition-colors bg-purple-900/40 px-3 py-1.5 rounded-lg border border-purple-500/30">İletişim</a>
-            </nav>
         </div>
     </header>
 
-    <!-- Hero / Giriş Bölümü -->
-    <section id="home" class="max-w-6xl mx-auto px-4 py-20 md:py-32 flex flex-col items-center text-center relative overflow-hidden">
-        <div class="absolute w-72 h-72 bg-purple-600/10 rounded-full blur-3xl -top-10 -left-10"></div>
-        <div class="absolute w-72 h-72 bg-blue-600/10 rounded-full blur-3xl -bottom-10 -right-10"></div>
+    <!-- Ana İçerik Alanı -->
+    <main class="max-w-6xl mx-auto px-6 py-20 space-y-32">
 
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gray-900 border border-gray-800 text-xs text-purple-400 mb-6 font-mono">
-            <span class="flex h-2 w-2 rounded-full bg-green-500 animate-pulse"></span>
-            SS HACK
-        </div>
-        
-        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6">
-            Dijital Dünyanın Sınırlarını <br>
-            <span class="bg-clip-text text-transparent bg-gradient-to-r from-purple-500 via-indigo-400 to-blue-500">
-                SONİX ile Zorlayın
-            </span>
-        </h1>
-        
-        <p class="text-gray-400 max-w-2xl text-base md:text-lg mb-8 leading-relaxed">
-            Mobil programlama, otomasyon sistemleri, özel scriptler ve oyun optimizasyonları. Teknolojinin arka mutfağında, fikirleri çalışan kodlara dönüştürüyoruz.
-        </p>
-
-        <div class="flex flex-wrap justify-center gap-4">
-            <a href="#projects" class="px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-700 font-semibold transition-all shadow-lg shadow-purple-600/20 hover:-translate-y-0.5">
-                Projeleri İncele
-            </a>
-            <a href="#contact" class="px-6 py-3 rounded-xl bg-gray-900 hover:bg-gray-800 border border-gray-800 font-semibold transition-all hover:-translate-y-0.5">
-                Bizimle Çalışın
-            </a>
-        </div>
-    </section>
-
-    <!-- Yetenekler / Neler Yapıyoruz -->
-    <section id="about" class="max-w-6xl mx-auto px-4 py-16 border-t border-gray-900">
-        <div class="text-center mb-12">
-            <h2 class="text-3xl font-bold mb-2">Uzmanlık Alanları</h2>
-            <p class="text-gray-500 text-sm">Nelerle uğraşıyor, neleri kurcalıyoruz?</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <!-- Kart 1 -->
-            <div class="p-6 rounded-2xl bg-gray-900/50 border border-gray-800/80 hover:border-purple-500/40 transition-all duration-300 group">
-                <div class="w-12 h-12 rounded-xl bg-purple-950/50 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl mb-4 group-hover:bg-purple-600 group-hover:text-white transition-all">
-                    <i class="fa-solid fa-code"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-2">Web & Backend Geliştirme</h3>
-                <p class="text-gray-400 text-sm leading-relaxed">
-                    Python (Flask), HTML/CSS ve modern frameworkler ile hızlı, güvenli ve Telegram bot entegrasyonlu yerel/web paneller.
-                </p>
+        <!-- 1. Bölüm: Köken ve Coğrafi Terim -->
+        <section id="koken" class="scroll-mt-24 space-y-8">
+            <div class="border-l-4 border-brand-500 pl-4">
+                <span class="text-brand-500 font-bold text-sm tracking-wider uppercase">Bölüm I</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white font-serif-title mt-1">Coğrafi Terimin Doğuşu ve Kökeni</h2>
             </div>
-            <!-- Kart 2 -->
-            <div class="p-6 rounded-2xl bg-gray-900/50 border border-gray-800/80 hover:border-blue-500/40 transition-all duration-300 group">
-                <div class="w-12 h-12 rounded-xl bg-blue-950/50 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl mb-4 group-hover:bg-blue-600 group-hover:text-white transition-all">
-                    <i class="fa-solid fa-terminal"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-2">Mobil Terminal & Scripting</h3>
-                <p class="text-gray-400 text-sm leading-relaxed">
-                    Termux ortamında shell scriptleri, otomasyon araçları ve Linux sistem yapılandırmaları ile taşınabilir güç.
-                </p>
-            </div>
-            <!-- Kart 3 -->
-            <div class="p-6 rounded-2xl bg-gray-900/50 border border-gray-800/80 hover:border-indigo-500/40 transition-all duration-300 group">
-                <div class="w-12 h-12 rounded-xl bg-indigo-950/50 border border-indigo-500/30 flex items-center justify-center text-indigo-400 text-xl mb-4 group-hover:bg-indigo-600 group-hover:text-white transition-all">
-                    <i class="fa-solid fa-gamepad"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-2">Sistem & Oyun Optimizasyonu</h3>
-                <p class="text-gray-400 text-sm leading-relaxed">
-                    Mobil ve masaüstü oyunlarında dosya yapısı modifikasyonları, FPS yapılandırmaları ve performans ince ayarları.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projeler Vitrini -->
-    <section id="projects" class="max-w-6xl mx-auto px-4 py-16 border-t border-gray-900">
-        <div class="flex justify-between items-end mb-12">
-            <div>
-                <h2 class="text-3xl font-bold mb-2">Öne Çıkan Projeler</h2>
-                <p class="text-gray-500 text-sm">SONİX imzalı bazı çalışmalar.</p>
-            </div>
-            <span class="text-xs font-mono text-purple-400 bg-purple-950/30 px-3 py-1 rounded-md border border-purple-900">
-                Repo: Aktif
-            </span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Proje 1 -->
-            <div class="p-6 rounded-2xl bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 flex flex-col justify-between">
-                <div>
-                    <span class="text-xs font-mono text-blue-400 uppercase tracking-wider">E-Ticaret Arayüzü</span>
-                    <h3 class="text-2xl font-bold mt-1 mb-3">SONİX MARKET</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                        Tailwind CSS ile güçlendirilmiş, dinamik arama özelliklerine sahip, modern hizmet ve paket satış arayüzü tasarımı.
-                    </p>
-                </div>
-                <div class="flex gap-2">
-                    <span class="px-2 py-1 text-xs rounded bg-gray-800 text-gray-300 font-mono">HTML5</span>
-                    <span class="px-2 py-1 text-xs rounded bg-gray-800 text-gray-300 font-mono">Tailwind</span>
-                </div>
-            </div>
-
-            <!-- Proje 2 -->
-            <div class="p-6 rounded-2xl bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 flex flex-col justify-between">
-                <div>
-                    <span class="text-xs font-mono text-purple-400 uppercase tracking-wider">Ağ & Otomasyon</span>
-                    <h3 class="text-2xl font-bold mt-1 mb-3">SONİX SMS & Log Sistemi</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                        Onay paneli arka planında çalışan, bağlantı durumlarını ve kritik bildirimleri Telegram API'si üzerinden anlık ileten Python tabanlı log yapısı.
-                    </p>
-                </div>
-                <div class="flex gap-2">
-                    <span class="px-2 py-1 text-xs rounded bg-gray-800 text-gray-300 font-mono">Python</span>
-                    <span class="px-2 py-1 text-xs rounded bg-gray-800 text-gray-300 font-mono">Telegram API</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Yeni İletişim Alanı -->
-    <section id="contact" class="max-w-4xl mx-auto px-4 py-16 border-t border-gray-900 text-center">
-        <h2 class="text-3xl font-bold mb-2">Resmi Kanallar</h2>
-        <p class="text-gray-400 text-sm mb-10">Sorularınız, talepleriniz ve güncel paylaşımlar için doğrudan iletişime geçin.</p>
-
-        <!-- İletişim Kartları Grid Yapısı -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
             
-            <!-- Telegram Şahsi -->
-            <a href="https://t.me/sonixhack" target="_blank" class="flex items-center justify-between p-4 bg-gray-900 hover:bg-purple-950/30 border border-gray-800 hover:border-purple-500/50 rounded-xl transition-all group">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 text-lg group-hover:bg-blue-500 group-hover:text-white transition-all">
-                        <i class="fa-brands fa-telegram"></i>
-                    </div>
-                    <div class="text-left">
-                        <p class="text-xs text-gray-500 font-medium">Telegram İletişim</p>
-                        <p class="text-sm font-bold text-gray-200">@sonixhack</p>
+            <p class="text-stone-300 leading-relaxed text-lg max-w-4xl">
+                "Kürdistan" ifadesi, tarih boyunca belirli bir siyasi sınırdan ziyade <strong>"Kürtlerin yaşadığı coğrafya ve memleket"</strong> anlamında kullanılmıştır. Bu terimin tarihi gelişim süreci şu önemli dönüm noktalarına dayanmaktadır:
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-6 pt-4">
+                <div class="bg-stone-900/60 p-6 rounded-xl border border-stone-800/80 hover:border-brand-500/30 transition-all">
+                    <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center text-brand-500 font-bold mb-4">01</div>
+                    <h3 class="text-xl font-bold text-white mb-2">İlk Resmi Kullanım</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">
+                        Terimin idari bir bölge adı olarak resmi düzeyde ilk kullanımı <strong>Büyük Selçuklu İmparatorluğu</strong> dönemine, Sultan Sencer saltanatına (12. yüzyıl) dayanır. Selçuklular, bugün İran sınırlarında kalan Bahar kenti merkezli batı eyaletlerine bu adı vermiştir.
+                    </p>
+                </div>
+
+                <div class="bg-stone-900/60 p-6 rounded-xl border border-stone-800/80 hover:border-brand-500/30 transition-all">
+                    <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center text-brand-500 font-bold mb-4">02</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Eski Çağ Tabletleri</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">
+                        Sümer, Babil ve Asur çivi yazılı tabletlerinde, Kürtlerin yaşadığı coğrafyayı tanımlamak için <strong>"Guti"</strong>, <strong>"Kurti"</strong> veya <strong>"Karda"</strong> gibi proto-Kürt kökenlere işaret eden isimler kullanılmıştır.
+                    </p>
+                </div>
+
+                <div class="bg-stone-900/60 p-6 rounded-xl border border-stone-800/80 hover:border-brand-500/30 transition-all">
+                    <div class="w-10 h-10 rounded-lg bg-brand-500/10 flex items-center justify-center text-brand-500 font-bold mb-4">03</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Ksenofon ve Karduklar</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">
+                        M.Ö. 401 yılında Yunanlı tarihçi ve komutan Ksenofon, ünlü eseri <em>Anabasis</em> (Onbinlerin Dönüşü) kitabında, Cudi Dağı ve Dicle çevresinde yaşayan, savaşçı bir halk olan <strong>Karduklar (Karduchoi)</strong> ile karşılaştığını yazar.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Bölüm: Antik Dönem -->
+        <section id="antik" class="scroll-mt-24 space-y-8">
+            <div class="border-l-4 border-brand-500 pl-4">
+                <span class="text-brand-500 font-bold text-sm tracking-wider uppercase">Bölüm II</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white font-serif-title mt-1">Antik Dönem ve İlk Atalar</h2>
+            </div>
+            
+            <p class="text-stone-300 leading-relaxed text-lg max-w-4xl">
+                Kürtlerin etnik ve kültürel kökeni, Zagros Dağları ve Yukarı Mezopotamya'da yaşamış kadim otokton (yerli) toplulukların birleşimiyle oluşmuştur.
+            </p>
+
+            <div class="space-y-6">
+                <div class="bg-stone-900/40 p-6 rounded-xl border border-stone-800/60 flex flex-col md:flex-row gap-6 items-start">
+                    <div class="text-brand-500 text-lg font-bold min-w-[120px] pt-1">M.Ö. 2200</div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2">Gutiler</h4>
+                        <p class="text-stone-400">Zagros Dağları'nda yaşayan ve dönemin en büyük gücü olan Akkad İmparatorluğu'nu yıkarak Mezopotamya'da bir dönem hüküm süren savaşçı ve bağımsız topluluktur.</p>
                     </div>
                 </div>
-                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-600 group-hover:text-purple-400 transition-colors"></i>
-            </a>
 
-            <!-- Telegram Kanalı -->
-            <a href="https://t.me/ssbabaprohack" target="_blank" class="flex items-center justify-between p-4 bg-gray-900 hover:bg-purple-950/30 border border-gray-800 hover:border-purple-500/50 rounded-xl transition-all group">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 text-lg group-hover:bg-indigo-500 group-hover:text-white transition-all">
-                        <i class="fa-solid fa-bullhorn"></i>
-                    </div>
-                    <div class="text-left">
-                        <p class="text-xs text-gray-500 font-medium">Telegram Kanalı</p>
-                        <p class="text-sm font-bold text-gray-200">Kanalı Ziyaret Et</p>
+                <div class="bg-stone-900/40 p-6 rounded-xl border border-stone-800/60 flex flex-col md:flex-row gap-6 items-start">
+                    <div class="text-brand-500 text-lg font-bold min-w-[120px] pt-1">M.Ö. 1500 - 1200</div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2">Hurriler ve Mitaniler</h4>
+                        <p class="text-stone-400">Bölgede büyük ve organize krallıklar kurmuş, dilsel, kültürel ve sanatsal mirasları Kürtlerin etnik ve sosyolojik yapısında harmanlanmıştır.</p>
                     </div>
                 </div>
-                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-600 group-hover:text-purple-400 transition-colors"></i>
-            </a>
 
-            <!-- Instagram -->
-            <a href="https://instagram.com/mehmet_ss777" target="_blank" class="flex items-center justify-between p-4 bg-gray-900 hover:bg-purple-950/30 border border-gray-800 hover:border-purple-500/50 rounded-xl transition-all group">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-lg bg-pink-500/10 flex items-center justify-center text-pink-400 text-lg group-hover:bg-pink-500 group-hover:text-white transition-all">
-                        <i class="fa-brands fa-instagram"></i>
-                    </div>
-                    <div class="text-left">
-                        <p class="text-xs text-gray-500 font-medium">Instagram</p>
-                        <p class="text-sm font-bold text-gray-200">@mehmet_ss777</p>
+                <div class="bg-stone-900/40 p-6 rounded-xl border border-stone-800/60 flex flex-col md:flex-row gap-6 items-start">
+                    <div class="text-brand-500 text-lg font-bold min-w-[120px] pt-1">M.Ö. 678 - 549</div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2">Med İmparatorluğu</h4>
+                        <p class="text-stone-400">Kürtlerin dilsel kökeni olan Hint-Avrupa dil ailesinin İrani koluna mensupturlar. Asur İmparatorluğu'nu yıkan Medler, Kürt sözlü edebiyatında ve Newroz efsanesinde (Demirci Kawa hikayesi) ulusal kimliğin en güçlü tarihsel dayanaklarından biri olarak kabul edilir.</p>
                     </div>
                 </div>
-                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-600 group-hover:text-purple-400 transition-colors"></i>
-            </a>
+            </div>
+        </section>
 
-        </div>
+        <!-- 3. Bölüm: Hanedanlıklar -->
+        <section id="hanedanliklar" class="scroll-mt-24 space-y-8">
+            <div class="border-l-4 border-brand-500 pl-4">
+                <span class="text-brand-500 font-bold text-sm tracking-wider uppercase">Bölüm III</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white font-serif-title mt-1">Orta Çağ Kürt Hanedanlıkları</h2>
+            </div>
+            
+            <p class="text-stone-300 leading-relaxed text-lg max-w-4xl">
+                İslamiyet'in kabulünün ardından Kürtler, bölgede yarı bağımsız emirlikler, güçlü hanedanlıklar ve imparatorluklar kurarak siyasi ve askeri arenada önemli roller üstlenmişlerdir.
+            </p>
 
-        <p class="text-xs text-gray-600 mt-16 font-mono">
-            &copy; 2026 SONİX. Tüm Hakları Kod satırlarında Gizlidir.
-        </p>
-    </section>
+            <div class="overflow-x-auto rounded-xl border border-stone-800">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-stone-900/80 border-b border-stone-800 text-brand-500 font-bold">
+                            <th class="p-4">Hanedanlık / Devlet</th>
+                            <th class="p-4">Tarih Aralığı</th>
+                            <th class="p-4">Bölge</th>
+                            <th class="p-4">Önemli Özelliği</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-stone-800/60 text-stone-300">
+                        <tr class="hover:bg-stone-900/20">
+                            <td class="p-4 font-bold text-white">Sadakiler</td>
+                            <td class="p-4">770 – 828</td>
+                            <td class="p-4">Urmiye, Azerbaycan</td>
+                            <td class="p-4">Abbasi dönemindeki ilk resmi Kürt hanedanlıklarından biri.</td>
+                        </tr>
+                        <tr class="hover:bg-stone-900/20">
+                            <td class="p-4 font-bold text-white">Şeddâdîler</td>
+                            <td class="p-4">951 – 1174</td>
+                            <td class="p-4">Arran, Gence, Nahçıvan</td>
+                            <td class="p-4">Kafkasya'da hüküm sürmüş, mimari ve kültürel açıdan gelişmiş bir emirlik.</td>
+                        </tr>
+                        <tr class="hover:bg-stone-900/20">
+                            <td class="p-4 font-bold text-white">Revvâdîler</td>
+                            <td class="p-4">955 – 1116</td>
+                            <td class="p-4">Tebriz, Azerbaycan</td>
+                            <td class="p-4">Bölgedeki kültürel Kürtleşme sürecinin merkezinde yer almışlardır.</td>
+                        </tr>
+                        <tr class="hover:bg-stone-900/20">
+                            <td class="p-4 font-bold text-white">Hasanveyhiler</td>
+                            <td class="p-4">959 – 1095</td>
+                            <td class="p-4">Dinavar, Hamedan</td>
+                            <td class="p-4">Abbasiler ile iyi ilişkiler kuran, imar faaliyetleriyle bilinen bir hanedanlık.</td>
+                        </tr>
+                        <tr class="hover:bg-stone-900/20">
+                            <td class="p-4 font-bold text-white">Mervânîler</td>
+                            <td class="p-4">990 – 1100</td>
+                            <td class="p-4">Diyarbakır, Meyyafarikin</td>
+                            <td class="p-4">Bölgede barış, refah ve kütüphaneciliğin altın çağını yaşatmışlardır.</td>
+                        </tr>
+                        <tr class="hover:bg-stone-900/20">
+                            <td class="p-4 font-bold text-white">Eyyûbî Sultanlığı</td>
+                            <td class="p-4">1171 – 1250</td>
+                            <td class="p-4">Mısır, Suriye, Yemen</td>
+                            <td class="p-4">Selahaddin Eyyubi tarafından kurulan, Haçlıları Kudüs'ten çıkaran büyük imparatorluk.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-</body>
-  </html>
-  
+        <!-- 4. Bölüm: Klasik Emirlikler -->
+        <section id="emirlikler" class="scroll-mt-24 space-y-8">
+            <div class="border-l-4 border-brand-500 pl-4">
+                <span class="text-brand-500 font-bold text-sm tracking-wider uppercase">Bölüm IV</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white font-serif-title mt-1">Osmanlı-Safevi Dönemi ve Klasik Emirlikler</h2>
+            </div>
+            
+            <p class="text-stone-300 leading-relaxed text-lg max-w-4xl">
+                16. yüzyılda Osmanlı İmparatorluğu ve Safeviler arasında yapılan <strong>Kasr-ı Şirin Antlaşması (1639)</strong> ile Kürt coğrafyası bölünmüştür. Osmanlı çatısı altında özerk statülerini uzun süre koruyan en önemli Kürt emirlikleri (mirlikler) şunlardır:
+            </p>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-stone-900/50 p-6 rounded-xl border border-stone-850 space-y-3">
+                    <h4 class="text-lg font-bold text-white border-b border-stone-800 pb-2">Erdelan Prensliği</h4>
+                    <span class="text-xs text-brand-500 font-bold block">1169 – 1867</span>
+                    <p class="text-stone-400 text-sm">Doğu Kürdistan (Sene/Senendec) merkezli, Kürt edebiyatının gelişiminde öncü rol oynayan beylik.</p>
+                </div>
+
+                <div class="bg-stone-900/50 p-6 rounded-xl border border-stone-850 space-y-3">
+                    <h4 class="text-lg font-bold text-white border-b border-stone-800 pb-2">Botan Emirliği</h4>
+                    <span class="text-xs text-brand-500 font-bold block">1330 – 1855</span>
+                    <p class="text-stone-400 text-sm">Cizre merkezli, Bedirhan Bey döneminde yarı bağımsızlık mücadelesi vermiş güçlü emirlik.</p>
+                </div>
+
+                <div class="bg-stone-900/50 p-6 rounded-xl border border-stone-850 space-y-3">
+                    <h4 class="text-lg font-bold text-white border-b border-stone-800 pb-2">Badinan Beyliği</h4>
+                    <span class="text-xs text-brand-500 font-bold block">1376 – 1843</span>
+                    <p class="text-stone-400 text-sm">Amadiye (Güney Kürdistan) merkezli bilim, eğitim ve medrese odağı olmuş beylik.</p>
+                </div>
+
+                <div class="bg-stone-900/50 p-6 rounded-xl border border-stone-850 space-y-3">
+                    <h4 class="text-lg font-bold text-white border-b border-stone-800 pb-2">Soran Emirliği</h4>
+                    <span class="text-xs text-brand-500 font-bold block">1399 – 1835</span>
+                    <p class="text-stone-400 text-sm">Revanduz merkezli, askeri sanayileşmeye ve top dökümhanelerine önem vermiş emirlik.</p>
+                </div>
+
+                <div class="bg-stone-900/50 p-6 rounded-xl border border-stone-850 space-y-3">
+                    <h4 class="text-lg font-bold text-white border-b border-stone-800 pb-2">Baban Prensliği</h4>
+                    <span class="text-xs text-brand-500 font-bold block">1649 – 1851</span>
+                    <p class="text-stone-400 text-sm">Süleymaniye merkezli, Sorani lehçesinin edebiyat dili olmasını sağlayan önemli hanedanlık.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Bölüm: Kültür, Dil ve Edebiyat -->
+        <section id="dil-edebiyat" class="scroll-mt-24 space-y-12">
+            <div class="border-l-4 border-brand-500 pl-4">
+                <span class="text-brand-500 font-bold text-sm tracking-wider uppercase">Bölüm V</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white font-serif-title mt-1">Kürt Kültürü, Dil ve Edebiyatı</h2>
+            </div>
+
+            <!-- Lehçeler -->
+            <div class="space-y-6">
+                <h3 class="text-2xl font-bold text-white font-serif-title">Dil Yapısı ve Başlıca Lehçeler</h3>
+                <p class="text-stone-300">Kürtçe, Hint-Avrupa dil ailesinin Hint-İranî kolunun Kuzeybatı İrani grubuna dahildir. Başlıca lehçeleri şunlardır:</p>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-stone-900/30 p-5 rounded-lg border border-stone-850">
+                        <h5 class="text-brand-500 font-bold mb-1">Kurmancî (Kuzey Kürtçesi)</h5>
+                        <p class="text-stone-400 text-sm">En yaygın konuşulan lehçedir (Türkiye, Rojava, Kürdistan Bölgesi'nin kuzeyi ve Horasan).</p>
+                    </div>
+                    <div class="bg-stone-900/30 p-5 rounded-lg border border-stone-850">
+                        <h5 class="text-brand-500 font-bold mb-1">Soranî (Orta Kürtçesi)</h5>
+                        <p class="text-stone-400 text-sm">Güney ve Doğu Kürdistan'da yaygın olan, zengin bir yazılı basılı edebiyata sahip lehçe.</p>
+                    </div>
+                    <div class="bg-stone-900/30 p-5 rounded-lg border border-stone-850">
+                        <h5 class="text-brand-500 font-bold mb-1">Kelhurî / Feylî (Güney Kürtçesi)</h5>
+                        <p class="text-stone-400 text-sm">Kermanshah, İlam ve çevresinde yoğun olarak konuşulan Kürtçe grubu.</p>
+                    </div>
+                    <div class="bg-stone-900/30 p-5 rounded-lg border border-stone-850">
+                        <h5 class="text-brand-500 font-bold mb-1">Zazakî / Goranî</h5>
+                        <p class="text-stone-400 text-sm">Dil bilimsel olarak Kürt grubuna çok yakın, tarihsel olarak iç içe geçmiş edebi dillerdir.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edebiyatın Sütunları -->
+            <div class="space-y-6 pt-6">
+                <h3 class="text-2xl font-bold text-white font-serif-title">Klasik Edebiyatın Sütunları</h3>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="p-6 bg-stone-900/40 rounded-xl border border-stone-800/80">
+                        <span class="text-xs text-brand-500 font-semibold">935 – 1010</span>
+                        <h5 class="text-lg font-bold text-white mt-1">Baba Tahirê Üryan</h5>
+                        <p class="text-stone-400 text-sm mt-2">Kürtçenin Gorani lehçesinde yazdığı mistik rubaileriyle tanınan ilk büyük Kürt şairlerinden biri.</p>
+                    </div>
+
+                    <div class="p-6 bg-stone-900/40 rounded-xl border border-stone-800/80">
+         
