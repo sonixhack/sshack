@@ -1,151 +1,199 @@
 <!DOCTYPE html>
-<html lang="tr" dir="ltr">
+<html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'none'; frame-ancestors 'none';">
 <title>Sonix — Yetkili güvenlik testi ve geliştirici araçları</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0b0c10; --surface:#131419; --surface-alt:#191b22; --line:#26282f;
-    --text:#e8e9ee; --muted:#8b8d98;
-    --amber:#f0b429; --amber-soft:rgba(240,180,41,.1);
-    --teal:#3ecf8e; --teal-soft:rgba(62,207,142,.1);
-  }
   *{margin:0;padding:0;box-sizing:border-box;}
-  body{background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.6;}
-  h1,h2,h3{font-family:'Space Grotesk',sans-serif; font-weight:600; letter-spacing:-.01em;}
-  a{color:inherit; text-decoration:none;}
-
+  body{background:#0b0c10; color:#e8e9ee; font-family:'Inter',sans-serif; line-height:1.6; overflow-x:hidden;}
+  
   header{
-    position:sticky; top:0; z-index:40; background:rgba(11,12,16,.95); backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line); padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    position:sticky; top:0; z-index:40; background:rgba(11,12,16,.95); backdrop-filter:blur(10px);
+    border-bottom:1px solid #26282f; padding:16px 20px; 
+    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    animation:slideDown .5s ease;
   }
-  .brand{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.2rem; cursor:pointer;}
-  .brand span{color:var(--amber);}
-  nav{display:flex; gap:20px; font-size:.85rem; flex-wrap:wrap;}
-  nav a{color:var(--muted); cursor:pointer; transition:color .15s; padding:5px 0; border-bottom:2px solid transparent;}
-  nav a:hover{color:var(--text);}
-  nav a.active{color:var(--amber); border-bottom-color:var(--amber);}
+  @keyframes slideDown{from{transform:translateY(-100%);} to{transform:translateY(0);}}
+  
+  .brand{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.2rem; cursor:pointer; color:#e8e9ee; transition:transform .3s;}
+  .brand:hover{transform:scale(1.05);}
+  .brand span{color:#f0b429;}
+  
+  nav{display:flex; gap:20px; flex-wrap:wrap;}
+  nav a{
+    color:#8b8d98; cursor:pointer; text-decoration:none; font-size:.85rem; 
+    padding:5px 0; border-bottom:2px solid transparent; transition:all .3s ease;
+  }
+  nav a:hover{color:#e8e9ee; transform:translateY(-2px);}
+  nav a.active{color:#f0b429; border-bottom-color:#f0b429;}
 
-  .page{display:none; min-height:100vh; animation:fadeIn .3s ease;}
+  .page{
+    display:none; padding:60px 20px; max-width:760px; margin:0 auto;
+    animation:fadeInUp .5s ease;
+  }
   .page.active{display:block;}
-  @keyframes fadeIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+  @keyframes fadeInUp{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+  }
 
-  .wrap{max-width:760px; margin:0 auto; padding:60px 20px;}
-  
-  .eyebrow{font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--amber); margin-bottom:12px;}
-  .eyebrow.teal{color:var(--teal);}
-  
+  h1{font-family:'Space Grotesk',sans-serif; font-size:2.5rem; margin-bottom:16px; animation:fadeInUp .6s ease;}
+  h2{font-family:'Space Grotesk',sans-serif; font-size:1.8rem; margin-bottom:20px; animation:fadeInUp .6s ease;}
+  p{color:#8b8d98; margin-bottom:16px; animation:fadeInUp .7s ease;}
+
+  .eyebrow{
+    color:#f0b429; font-size:.75rem; margin-bottom:12px; font-family:'JetBrains Mono',monospace;
+    animation:fadeInUp .5s ease;
+  }
+  .eyebrow.teal{color:#3ecf8e;}
+
   .btn{
     padding:11px 18px; border-radius:8px; font-size:.85rem; font-weight:600; cursor:pointer;
-    border:1px solid transparent; display:inline-block; transition:transform .12s, filter .12s, border-color .15s;
+    border:1px solid transparent; display:inline-block; text-decoration:none;
+    transition:all .3s ease; position:relative; overflow:hidden;
   }
-  .btn:active{transform:scale(.97);}
-  .btn-amber{background:var(--amber); color:#12130f;}
-  .btn-amber:hover{filter:brightness(1.08);}
-  .btn-ghost{background:none; border-color:var(--line); color:var(--text);}
-  .btn-ghost:hover{border-color:var(--amber);}
+  .btn::after{
+    content:''; position:absolute; top:50%; left:50%; width:0; height:0;
+    background:rgba(255,255,255,.2); border-radius:50%; transform:translate(-50%,-50%);
+    transition:width .4s, height .4s;
+  }
+  .btn:active::after{width:200px; height:200px;}
+  .btn:hover{transform:translateY(-3px); box-shadow:0 5px 15px rgba(0,0,0,.3);}
+  .btn:active{transform:translateY(-1px);}
+  .btn-amber{background:#f0b429; color:#12130f;}
+  .btn-amber:hover{background:#ffc53d; box-shadow:0 5px 20px rgba(240,180,41,.3);}
+  .btn-ghost{background:none; border-color:#26282f; color:#e8e9ee;}
+  .btn-ghost:hover{border-color:#f0b429; color:#f0b429;}
 
-  /* Ana Sayfa */
-  .hero h1{font-size:2.5rem; line-height:1.18; margin-bottom:16px;}
-  .hero p{color:var(--muted); max-width:52ch; margin-bottom:26px; font-size:1.05rem;}
-  .hero-actions{display:flex; gap:10px; flex-wrap:wrap;}
+  .hero-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;}
+  
   .authbar{
-    margin-top:26px; display:flex; gap:10px; align-items:flex-start; background:var(--surface);
-    border:1px solid var(--line); border-left:3px solid var(--teal); border-radius:8px; padding:14px 16px; font-size:.83rem; color:var(--muted);
+    margin-top:26px; display:flex; gap:10px; background:#131419;
+    border:1px solid #26282f; border-left:3px solid #3ecf8e; border-radius:8px; 
+    padding:14px 16px; font-size:.83rem; color:#8b8d98;
+    animation:fadeInUp .8s ease; transition:all .3s;
   }
-  .authbar svg{width:16px; height:16px; color:var(--teal); flex-shrink:0; margin-top:2px;}
-  .authbar strong{color:var(--text);}
+  .authbar:hover{border-left-color:#3ecf8e; box-shadow:0 5px 20px rgba(62,207,142,.1);}
+  .authbar strong{color:#e8e9ee; display:block;}
 
-  /* Hizmetler */
   .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:22px;}
   @media (max-width:560px){.grid2{grid-template-columns:1fr;}}
-  .card{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:18px; transition:border-color .2s, transform .2s;}
-  .card:hover{border-color:var(--amber); transform:translateY(-2px);}
-  .card h3{font-size:1rem; margin-bottom:8px;}
-  .card p{color:var(--muted); font-size:.85rem;}
-
-  .steps{margin-top:24px; display:flex; flex-direction:column;}
-  .step{display:grid; grid-template-columns:44px 1fr; gap:16px; padding:18px 0; border-bottom:1px solid var(--line);}
-  .step:last-child{border-bottom:none;}
-  .step-num{font-family:'JetBrains Mono',monospace; color:var(--amber); font-weight:700; font-size:.95rem; padding-top:2px;}
-  .step h3{font-size:.98rem; margin-bottom:4px;}
-  .step p{color:var(--muted); font-size:.85rem;}
-  .gate{
-    display:inline-flex; align-items:center; gap:6px; margin-top:8px; font-family:'JetBrains Mono',monospace;
-    font-size:.72rem; color:var(--teal); background:var(--teal-soft); padding:4px 9px; border-radius:5px;
+  .card{
+    background:#131419; border:1px solid #26282f; border-radius:10px; padding:18px;
+    transition:all .3s ease; animation:fadeInUp .6s ease; cursor:pointer;
   }
+  .card:hover{
+    border-color:#f0b429; transform:translateY(-5px); box-shadow:0 10px 30px rgba(0,0,0,.3);
+  }
+  .card h3{font-size:1rem; margin-bottom:8px; color:#e8e9ee; transition:color .3s;}
+  .card:hover h3{color:#f0b429;}
+  .card p{color:#8b8d98; font-size:.85rem; margin:0;}
 
-  /* Fiyatlandırma */
+  .steps{margin-top:24px;}
+  .step{
+    display:grid; grid-template-columns:44px 1fr; gap:16px; padding:18px 0; 
+    border-bottom:1px solid #26282f; animation:fadeInUp .6s ease; transition:all .3s;
+  }
+  .step:hover{transform:translateX(10px);}
+  .step:last-child{border-bottom:none;}
+  .step-num{
+    color:#f0b429; font-weight:700; font-family:'JetBrains Mono',monospace;
+    transition:transform .3s;
+  }
+  .step:hover .step-num{transform:scale(1.2);}
+  .step h3{font-size:.98rem; margin-bottom:4px; color:#e8e9ee;}
+  .step p{color:#8b8d98; font-size:.85rem; margin:0;}
+  .gate{
+    display:inline-block; margin-top:8px; font-size:.72rem; color:#3ecf8e; 
+    background:rgba(62,207,142,.1); padding:4px 9px; border-radius:5px; font-family:'JetBrains Mono',monospace;
+    transition:all .3s;
+  }
+  .gate:hover{background:rgba(62,207,142,.2); transform:scale(1.05);}
+
   .plans{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:24px;}
   @media (max-width:640px){.plans{grid-template-columns:1fr;}}
-  .plan{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:20px; display:flex; flex-direction:column; transition:border-color .2s, transform .2s;}
-  .plan:hover{border-color:var(--amber); transform:translateY(-2px);}
-  .plan.featured{border-color:var(--amber); background:linear-gradient(180deg, var(--amber-soft), var(--surface) 60%);}
-  .plan-name{font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--muted); margin-bottom:6px; text-transform:uppercase; letter-spacing:.05em;}
-  .plan-price{font-family:'Space Grotesk',sans-serif; font-size:1.5rem; font-weight:700; margin-bottom:12px;}
-  .plan-price span{font-size:.75rem; color:var(--muted); font-weight:400;}
-  .plan ul{list-style:none; margin-bottom:18px; flex:1;}
-  .plan li{font-size:.82rem; color:var(--muted); padding:5px 0; display:flex; gap:7px;}
-  .plan li::before{content:"✓"; color:var(--teal); font-weight:700;}
+  .plan{
+    background:#131419; border:1px solid #26282f; border-radius:10px; padding:20px;
+    transition:all .3s ease; animation:fadeInUp .6s ease;
+  }
+  .plan:hover{
+    border-color:#f0b429; transform:translateY(-5px); box-shadow:0 10px 30px rgba(0,0,0,.3);
+  }
+  .plan.featured{
+    border-color:#f0b429; background:linear-gradient(180deg, rgba(240,180,41,.1), #131419 60%);
+  }
+  .plan-name{
+    font-size:.78rem; color:#8b8d98; margin-bottom:6px; text-transform:uppercase; font-family:'JetBrains Mono',monospace;
+  }
+  .plan-price{font-family:'Space Grotesk',sans-serif; font-size:1.5rem; font-weight:700; margin-bottom:12px; color:#e8e9ee;}
+  .plan-price span{font-size:.75rem; color:#8b8d98; font-weight:400;}
+  .plan ul{list-style:none; margin-bottom:18px;}
+  .plan li{font-size:.82rem; color:#8b8d98; padding:5px 0; transition:transform .2s;}
+  .plan li:hover{transform:translateX(5px);}
+  .plan li::before{content:"✓ "; color:#3ecf8e;}
   .plan .btn{width:100%; text-align:center;}
-  .txn-note{margin-top:22px; font-size:.8rem; color:var(--muted); background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--teal); border-radius:8px; padding:12px 14px;}
 
-  /* Araçlar */
   .tool-row{display:flex; flex-direction:column; gap:12px; margin-top:22px;}
-  .tool{background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--teal); border-radius:8px; padding:16px;}
-  .tool h3{font-size:.95rem; margin-bottom:6px;}
-  .tool p{color:var(--muted); font-size:.84rem;}
-  .tool-tag{font-family:'JetBrains Mono',monospace; font-size:.68rem; color:var(--teal); background:var(--teal-soft); padding:2px 7px; border-radius:5px; margin-left:8px;}
+  .tool{
+    background:#131419; border:1px solid #26282f; border-left:3px solid #3ecf8e; 
+    border-radius:8px; padding:16px; transition:all .3s ease; animation:fadeInUp .6s ease;
+  }
+  .tool:hover{
+    border-left-color:#3ecf8e; transform:translateX(5px); box-shadow:0 5px 20px rgba(0,0,0,.3);
+  }
+  .tool h3{font-size:.95rem; margin-bottom:6px; color:#e8e9ee;}
+  .tool p{color:#8b8d98; font-size:.84rem; margin:0;}
+  .tool-tag{
+    font-size:.68rem; color:#3ecf8e; background:rgba(62,207,142,.1); 
+    padding:2px 7px; border-radius:5px; margin-left:8px; font-family:'JetBrains Mono',monospace;
+  }
 
-  /* Hakkımızda */
-  .about-content h2{margin-bottom:20px;}
-  .about-content p{color:var(--muted); font-size:.95rem; margin-bottom:16px;}
   .values{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:20px;}
   @media (max-width:560px){.values{grid-template-columns:1fr;}}
-  .value-card{background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:15px;}
-  .value-card h3{font-size:.9rem; margin-bottom:8px; color:var(--amber);}
-  .value-card p{font-size:.8rem; color:var(--muted); margin:0;}
+  .value-card{
+    background:#131419; border:1px solid #26282f; border-radius:8px; padding:15px;
+    transition:all .3s ease; animation:fadeInUp .6s ease;
+  }
+  .value-card:hover{border-color:#f0b429; transform:translateY(-3px);}
+  .value-card h3{font-size:.9rem; margin-bottom:8px; color:#f0b429;}
+  .value-card p{font-size:.8rem; color:#8b8d98; margin:0;}
 
-  /* Politika */
-  .policy-content h2{margin-bottom:20px;}
-  .policy-section{background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:20px; margin-bottom:16px;}
-  .policy-section h3{font-size:1rem; margin-bottom:10px; color:var(--amber);}
-  .policy-section p{color:var(--muted); font-size:.88rem; line-height:1.7;}
+  .policy-section{
+    background:#131419; border:1px solid #26282f; border-radius:8px; padding:20px; 
+    margin-bottom:16px; transition:all .3s ease; animation:fadeInUp .6s ease;
+  }
+  .policy-section:hover{border-color:#f0b429; transform:translateX(5px);}
+  .policy-section h3{font-size:1rem; margin-bottom:10px; color:#f0b429;}
+  .policy-section p{color:#8b8d98; font-size:.88rem; margin:0;}
 
-  /* İletişim */
-  .field{margin-bottom:14px;}
-  .field label{display:block; font-size:.8rem; color:var(--muted); margin-bottom:6px;}
+  .field{margin-bottom:14px; animation:fadeInUp .6s ease;}
+  .field label{display:block; font-size:.8rem; color:#8b8d98; margin-bottom:6px;}
   .field input, .field textarea{
-    width:100%; padding:11px 12px; background:var(--surface-alt); border:1px solid var(--line);
-    color:var(--text); border-radius:7px; font-size:.88rem; outline:none; font-family:inherit; transition:border-color .15s;
+    width:100%; padding:11px 12px; background:#191b22; border:1px solid #26282f;
+    color:#e8e9ee; border-radius:7px; font-size:.88rem; font-family:inherit;
+    transition:all .3s ease;
   }
-  .field input:focus, .field textarea:focus{border-color:var(--amber);}
-  .field textarea{min-height:120px; resize:vertical;}
-  .hp{position:absolute; left:-9999px;}
-  .form-note{font-size:.78rem; color:var(--muted); margin-top:10px;}
+  .field input:focus, .field textarea:focus{
+    border-color:#f0b429; outline:none; box-shadow:0 0 10px rgba(240,180,41,.2);
+  }
+  .field textarea{min-height:120px;}
+  
   .contact-email{
-    margin-bottom:22px; padding:14px 16px; background:var(--surface); border:1px solid var(--line);
-    border-left:3px solid var(--amber); border-radius:8px; font-size:.9rem;
+    margin-bottom:22px; padding:14px 16px; background:#131419; border:1px solid #26282f;
+    border-left:3px solid #f0b429; border-radius:8px; font-size:.9rem; color:#e8e9ee;
+    transition:all .3s; animation:fadeInUp .6s ease;
   }
-  .contact-email a{color:var(--amber); font-weight:600;}
+  .contact-email:hover{border-left-color:#f0b429; box-shadow:0 5px 20px rgba(240,180,41,.1);}
+  .contact-email a{color:#f0b429; font-weight:600; text-decoration:none;}
 
   footer{
-    padding:30px 20px; text-align:center; color:var(--muted); font-size:.8rem;
-    border-top:1px solid var(--line); margin-top:60px;
+    padding:30px 20px; text-align:center; color:#8b8d98; font-size:.8rem;
+    border-top:1px solid #26282f; margin-top:60px;
   }
-  footer a{color:var(--amber); cursor:pointer; margin:0 10px;}
-  footer a:hover{text-decoration:underline;}
-
-  .toast{
-    position:fixed; bottom:20px; left:50%; transform:translateX(-50%) translateY(20px);
-    background:var(--surface); border:1px solid var(--amber); color:var(--text); padding:10px 18px;
-    border-radius:8px; font-size:.82rem; z-index:50; opacity:0; pointer-events:none; transition:.25s ease;
-  }
-  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+  footer a{color:#f0b429; cursor:pointer; margin:0 10px; text-decoration:none; transition:all .3s;}
+  footer a:hover{color:#e8e9ee; text-decoration:underline;}
 </style>
 </head>
 <body>
@@ -153,211 +201,173 @@
 <header>
   <div class="brand" onclick="showPage('home')">SONI<span>X</span></div>
   <nav>
-    <a onclick="showPage('home')" class="active" data-page="home">Ana Sayfa</a>
-    <a onclick="showPage('services')" data-page="services">Hizmetler</a>
-    <a onclick="showPage('pricing')" data-page="pricing">Fiyatlandırma</a>
-    <a onclick="showPage('tools')" data-page="tools">Araçlar</a>
-    <a onclick="showPage('about')" data-page="about">Hakkımızda</a>
-    <a onclick="showPage('policy')" data-page="policy">Politika</a>
-    <a onclick="showPage('contact')" data-page="contact">İletişim</a>
+    <a onclick="showPage('home')" class="active" id="nav-home">Ana Sayfa</a>
+    <a onclick="showPage('services')" id="nav-services">Hizmetler</a>
+    <a onclick="showPage('pricing')" id="nav-pricing">Fiyatlandırma</a>
+    <a onclick="showPage('tools')" id="nav-tools">Araçlar</a>
+    <a onclick="showPage('about')" id="nav-about">Hakkımızda</a>
+    <a onclick="showPage('policy')" id="nav-policy">Politika</a>
+    <a onclick="showPage('contact')" id="nav-contact">İletişim</a>
   </nav>
 </header>
 
 <!-- ANA SAYFA -->
 <div class="page active" id="page-home">
-  <div class="wrap">
-    <div class="hero">
-      <div class="eyebrow">// imzalı kapsam ile yapılan saldırı güvenliği</div>
-      <h1>Sahip olduğunuz sistemlere — bilerek ve izinle — sızıyoruz.</h1>
-      <p>Sonix küçük bir güvenlik stüdyosudur: saldırganın ne bulacağını bilmek isteyen ekipler için yetkili sızma testi ve güvenlik incelemeleri.</p>
-      <div class="hero-actions">
-        <a class="btn btn-amber" onclick="showPage('contact')">Bir çalışma başlat</a>
-        <a class="btn btn-ghost" onclick="showPage('tools')">Araçlara göz at</a>
-      </div>
-      <div class="authbar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/><polyline points="9 12 11 14 15 10"/></svg>
-        <div><strong>Her test imzalı bir yetki ile başlar.</strong> <span>Sadece müşterinin sahip olduğu veya test etmek için yazılı izni olan sistemleri test ederiz. İstisna yoktur.</span></div>
-      </div>
-    </div>
+  <div class="eyebrow">// imzalı kapsam ile yapılan saldırı güvenliği</div>
+  <h1>Sahip olduğunuz sistemlere — bilerek ve izinle — sızıyoruz.</h1>
+  <p>Sonix küçük bir güvenlik stüdyosudur: saldırganın ne bulacağını bilmek isteyen ekipler için yetkili sızma testi ve güvenlik incelemeleri.</p>
+  <div class="hero-actions">
+    <a class="btn btn-amber" onclick="showPage('contact')">Bir çalışma başlat</a>
+    <a class="btn btn-ghost" onclick="showPage('tools')">Araçlara göz at</a>
+  </div>
+  <div class="authbar">
+    <div><strong>Her test imzalı bir yetki ile başlar.</strong> Sadece müşterinin sahip olduğu veya test etmek için yazılı izni olan sistemleri test ederiz. İstisna yoktur.</div>
   </div>
 </div>
 
 <!-- HİZMETLER -->
 <div class="page" id="page-services">
-  <div class="wrap">
-    <div class="eyebrow">ne yapıyoruz</div>
-    <h2>Hizmetler</h2>
-    <div class="grid2">
-      <div class="card"><h3>🎯 Sızma testi</h3><p>Web uygulamaları, API'ler ve ağların sabit, anlaşılmış bir kapsamda elle test edilmesi. Sadece tarayıcı çıktısı değil, anlaşılır bir rapor alırsınız.</p></div>
-      <div class="card"><h3>🧪 Güvenlik açığı değerlendirmesi</h3><p>Saldırgan bulmadan önce bilinen zayıflıkları bulmak için otomatik + manuel inceleme, gerçek dünya istismar edilebilirliğine göre önceliklendirilir.</p></div>
-      <div class="card"><h3>📄 Güvenli kod incelemesi</h3><p>Kod tabanınızdaki kimlik doğrulama, erişim kontrolü ve veri işleme satır satır incelenir.</p></div>
-      <div class="card"><h3>🎓 Güvenlik eğitimi</h3><p>Geliştirici ekipleri için pratik atölyeler — bulduğumuz güvenlik açıklarının nasıl istismar edildiği ve bunları göndermeyi nasıl durduracağınız.</p></div>
-    </div>
-    
-    <div style="margin-top:40px;">
-      <div class="eyebrow">bir çalışma nasıl yürür</div>
-      <h2 style="margin-bottom:20px;">Süreç</h2>
-      <div class="steps" id="steps"></div>
-    </div>
+  <div class="eyebrow">ne yapıyoruz</div>
+  <h2>Hizmetler</h2>
+  <div class="grid2">
+    <div class="card"><h3>🎯 Sızma testi</h3><p>Web uygulamaları, API'ler ve ağların sabit, anlaşılmış bir kapsamda elle test edilmesi.</p></div>
+    <div class="card"><h3>🧪 Güvenlik açığı değerlendirmesi</h3><p>Saldırgan bulmadan önce bilinen zayıflıkları bulmak için otomatik + manuel inceleme.</p></div>
+    <div class="card"><h3>📄 Güvenli kod incelemesi</h3><p>Kod tabanınızdaki kimlik doğrulama, erişim kontrolü ve veri işleme satır satır incelenir.</p></div>
+    <div class="card"><h3>🎓 Güvenlik eğitimi</h3><p>Geliştirici ekipleri için pratik atölyeler.</p></div>
+  </div>
+  
+  <div style="margin-top:40px;">
+    <div class="eyebrow">bir çalışma nasıl yürür</div>
+    <h2>Süreç</h2>
+    <div class="steps" id="steps"></div>
   </div>
 </div>
 
 <!-- FİYATLANDIRMA -->
 <div class="page" id="page-pricing">
-  <div class="wrap">
-    <div class="eyebrow">bir çalışma rezerve et</div>
-    <h2>Fiyatlandırma</h2>
-    <p style="color:var(--muted); font-size:.9rem; margin-top:8px;">Yaygın çalışma boyutları için sabit başlangıç oranları. Her teklif kapsam görüşmesinden sonra kesinleşir.</p>
-    <div class="plans">
-      <div class="plan">
-        <div class="plan-name">Keşif taraması</div>
-        <div class="plan-price">$900<span> / tek seferlik</span></div>
-        <ul>
-          <li>Otomatik + hafif manuel inceleme</li>
-          <li>Tek uygulama veya API</li>
-          <li>Özet rapor, 3 iş günü</li>
-        </ul>
-        <a class="btn btn-ghost" onclick="goToContact('Keşif Taraması')">Teklif iste</a>
-      </div>
-      <div class="plan featured">
-        <div class="plan-name">Standart sızma testi</div>
-        <div class="plan-price">$4,200<span> / çalışma</span></div>
-        <ul>
-          <li>Tam manuel + otomatik test</li>
-          <li>Kapsamda 3 sisteme kadar</li>
-          <li>Detaylı rapor + 1 ücretsiz yeniden test</li>
-          <li>Ekibinizle değerlendirme görüşmesi</li>
-        </ul>
-        <a class="btn btn-amber" onclick="goToContact('Standart Sızma Testi')">Teklif iste</a>
-      </div>
-      <div class="plan">
-        <div class="plan-name">Sürekli hizmet</div>
-        <div class="plan-price">Özel<span> / ay</span></div>
-        <ul>
-          <li>Yinelenen test düzeni</li>
-          <li>Öncelikli yanıt penceresi</li>
-          <li>Dahil kod incelemeleri</li>
-        </ul>
-        <a class="btn btn-ghost" onclick="goToContact('Sürekli Hizmet')">Teklif iste</a>
-      </div>
+  <div class="eyebrow">bir çalışma rezerve et</div>
+  <h2>Fiyatlandırma</h2>
+  <p>Yaygın çalışma boyutları için sabit başlangıç oranları.</p>
+  <div class="plans">
+    <div class="plan">
+      <div class="plan-name">Keşif taraması</div>
+      <div class="plan-price">$900<span> / tek seferlik</span></div>
+      <ul>
+        <li>Otomatik + hafif manuel inceleme</li>
+        <li>Tek uygulama veya API</li>
+        <li>Özet rapor, 3 iş günü</li>
+      </ul>
+      <a class="btn btn-ghost" onclick="goToContact('Keşif Taraması')">Teklif iste</a>
     </div>
-    <div class="txn-note">Ödemeler bu sayfada işlenmez. Kapsam imzalandıktan sonra faturalar gerçek bir ödeme işlemcisi üzerinden gönderilir.</div>
+    <div class="plan featured">
+      <div class="plan-name">Standart sızma testi</div>
+      <div class="plan-price">$4,200<span> / çalışma</span></div>
+      <ul>
+        <li>Tam manuel + otomatik test</li>
+        <li>Kapsamda 3 sisteme kadar</li>
+        <li>Detaylı rapor + 1 ücretsiz yeniden test</li>
+        <li>Ekibinizle değerlendirme görüşmesi</li>
+      </ul>
+      <a class="btn btn-amber" onclick="goToContact('Standart Sızma Testi')">Teklif iste</a>
+    </div>
+    <div class="plan">
+      <div class="plan-name">Sürekli hizmet</div>
+      <div class="plan-price">Özel<span> / ay</span></div>
+      <ul>
+        <li>Yinelenen test düzeni</li>
+        <li>Öncelikli yanıt penceresi</li>
+        <li>Dahil kod incelemeleri</li>
+      </ul>
+      <a class="btn btn-ghost" onclick="goToContact('Sürekli Hizmet')">Teklif iste</a>
+    </div>
   </div>
 </div>
 
 <!-- ARAÇLAR -->
 <div class="page" id="page-tools">
-  <div class="wrap">
-    <div class="eyebrow teal">// ücretsiz kullanım</div>
-    <h2>Geliştirici araçları</h2>
-    <p style="color:var(--muted); font-size:.9rem; margin-top:8px;">Kendi çalışmalarımız için geliştirdiğimiz, kontrol ettikleri sistemlerde herkesin kullanımına sunduğumuz küçük yardımcı programlar.</p>
-    <div class="tool-row">
-      <div class="tool"><h3>Site sağlık kontrolü <span class="tool-tag">python</span></h3><p>Kendi URL'lerinizin listesi için HTTP durumu ve yanıt süresini kontrol eder.</p></div>
-      <div class="tool"><h3>Şifre gücü ölçer <span class="tool-tag">web</span></h3><p>Tamamen tarayıcınızda çalışır — yazdığınız hiçbir şey hiçbir yere gönderilmez.</p></div>
-      <div class="tool"><h3>IP ve konum sorgulama <span class="tool-tag">python</span></h3><p>Kendi altyapınız veya ağ hata ayıklaması için hızlı tanılama sorgusu.</p></div>
-    </div>
-    <p style="margin-top:16px; font-size:.85rem; color:var(--muted);">Tam kütüphane ve kopyala-yapıştır kodu: Sonix araç arşivine bakın.</p>
+  <div class="eyebrow teal">// ücretsiz kullanım</div>
+  <h2>Geliştirici araçları</h2>
+  <p>Kendi çalışmalarımız için geliştirdiğimiz küçük yardımcı programlar.</p>
+  <div class="tool-row">
+    <div class="tool"><h3>Site sağlık kontrolü <span class="tool-tag">python</span></h3><p>Kendi URL'lerinizin listesi için HTTP durumu ve yanıt süresini kontrol eder.</p></div>
+    <div class="tool"><h3>Şifre gücü ölçer <span class="tool-tag">web</span></h3><p>Tamamen tarayıcınızda çalışır.</p></div>
+    <div class="tool"><h3>IP ve konum sorgulama <span class="tool-tag">python</span></h3><p>Kendi altyapınız için hızlı tanılama sorgusu.</p></div>
   </div>
 </div>
 
 <!-- HAKKIMIZDA -->
 <div class="page" id="page-about">
-  <div class="wrap">
-    <div class="eyebrow">biz kimiz</div>
-    <div class="about-content">
-      <h2>Hakkımızda</h2>
-      <p>Sonix, güvenlik dünyasının karmaşık sorunlarına basit çözümler üreten küçük bir stüdyodur. Amacımız, işletmelerin sistemlerini gerçek saldırganlardan önce anlamalarına ve korumalarına yardımcı olmaktır.</p>
-      <p>Her gün yeni güvenlik açıkları keşfediliyor ve sistemler daha karmaşık hale geliyor. Biz, bu karmaşıklığı anlaşılır raporlara ve uygulanabilir önerilere dönüştürüyoruz.</p>
-      
-      <div class="values">
-        <div class="value-card">
-          <h3>Şeffaflık</h3>
-          <p>Ne yaptığımızı, nasıl yaptığımızı ve neden yaptığımızı her zaman açıkça belirtiriz.</p>
-        </div>
-        <div class="value-card">
-          <h3>Etik</h3>
-          <p>Yalnızca yazılı izni olan sistemlerde çalışırız. Etik olmayan hiçbir işi kabul etmeyiz.</p>
-        </div>
-        <div class="value-card">
-          <h3>Kalite</h3>
-          <p>Her rapor, her test ve her öneri özenle hazırlanır. Kalite standartlarımızdan ödün vermeyiz.</p>
-        </div>
-        <div class="value-card">
-          <h3>Süreklilik</h3>
-          <p>Güvenlik bir kerelik iş değildir. Müşterilerimizle uzun vadeli ilişkiler kurarız.</p>
-        </div>
-      </div>
-    </div>
+  <div class="eyebrow">biz kimiz</div>
+  <h2>Hakkımızda</h2>
+  <p>Sonix, güvenlik dünyasının karmaşık sorunlarına basit çözümler üreten küçük bir stüdyodur.</p>
+  <p>Her gün yeni güvenlik açıkları keşfediliyor ve sistemler daha karmaşık hale geliyor. Biz, bu karmaşıklığı anlaşılır raporlara ve uygulanabilir önerilere dönüştürüyoruz.</p>
+  
+  <div class="values">
+    <div class="value-card"><h3>Şeffaflık</h3><p>Ne yaptığımızı her zaman açıkça belirtiriz.</p></div>
+    <div class="value-card"><h3>Etik</h3><p>Yalnızca yazılı izni olan sistemlerde çalışırız.</p></div>
+    <div class="value-card"><h3>Kalite</h3><p>Her rapor özenle hazırlanır.</p></div>
+    <div class="value-card"><h3>Süreklilik</h3><p>Uzun vadeli ilişkiler kurarız.</p></div>
   </div>
 </div>
 
 <!-- POLİTİKA -->
 <div class="page" id="page-policy">
-  <div class="wrap">
-    <div class="eyebrow">yasal ve etik</div>
-    <div class="policy-content">
-      <h2>Sorumlu Kullanım Politikası</h2>
-      
-      <div class="policy-section">
-        <h3>1. Yetkilendirme</h3>
-        <p>Sonix olarak yalnızca yazılı izin belgesi olan sistemlerde test gerçekleştiririz. Her çalışma, kapsamı açıkça belirten imzalı bir sözleşme ile başlar.</p>
-      </div>
-      
-      <div class="policy-section">
-        <h3>2. Kapsam Sınırları</h3>
-        <p>Test faaliyetleri yalnızca sözleşmede belirtilen IP adresleri, alan adları, uygulamalar ve sistemlerle sınırlıdır. Kapsam dışındaki hiçbir sisteme dokunulmaz.</p>
-      </div>
-      
-      <div class="policy-section">
-        <h3>3. Veri Gizliliği</h3>
-        <p>Test sırasında elde edilen tüm veriler gizli tutulur. Bulgular yalnızca müşteri ile paylaşılır ve üçüncü taraflarla paylaşılmaz.</p>
-      </div>
-      
-      <div class="policy-section">
-        <h3>4. Sorumlu İfşa</h3>
-        <p>Tespit edilen güvenlik açıkları önce müşteriye bildirilir. Müşterinin onayı olmadan hiçbir bulgu kamuoyuyla paylaşılmaz.</p>
-      </div>
-      
-      <div class="policy-section">
-        <h3>5. Araç Kullanımı</h3>
-        <p>Geliştirdiğimiz araçlar yalnızca yasal ve etik amaçlar içindir. Sahibinin izni olmadan sistemlere saldırmak için tasarlanmış araçlar üretmiyoruz.</p>
-      </div>
-      
-      <div class="policy-section">
-        <h3>6. Gizlilik Şartları</h3>
-        <p>Müşteri bilgileri, test sonuçları ve tüm iletişim gizli tutulur. Kişisel veriler asla üçüncü taraflarla paylaşılmaz veya satılmaz. Tüm veriler yalnızca hizmet sunumu amacıyla kullanılır.</p>
-      </div>
-      
-      <div class="policy-section">
-        <h3>7. İletişim</h3>
-        <p>Politikamız hakkında sorularınız için: <a href="mailto:sonixhack06@gmail.com" style="color:var(--amber);">sonixhack06@gmail.com</a></p>
-      </div>
-    </div>
+  <div class="eyebrow">yasal ve etik</div>
+  <h2>Sorumlu Kullanım Politikası</h2>
+  
+  <div class="policy-section">
+    <h3>1. Yetkilendirme</h3>
+    <p>Sonix olarak yalnızca yazılı izin belgesi olan sistemlerde test gerçekleştiririz.</p>
+  </div>
+  
+  <div class="policy-section">
+    <h3>2. Kapsam Sınırları</h3>
+    <p>Test faaliyetleri yalnızca sözleşmede belirtilen sistemlerle sınırlıdır.</p>
+  </div>
+  
+  <div class="policy-section">
+    <h3>3. Veri Gizliliği</h3>
+    <p>Test sırasında elde edilen tüm veriler gizli tutulur.</p>
+  </div>
+  
+  <div class="policy-section">
+    <h3>4. Sorumlu İfşa</h3>
+    <p>Tespit edilen güvenlik açıkları önce müşteriye bildirilir.</p>
+  </div>
+  
+  <div class="policy-section">
+    <h3>5. Araç Kullanımı</h3>
+    <p>Geliştirdiğimiz araçlar yalnızca yasal ve etik amaçlar içindir.</p>
+  </div>
+  
+  <div class="policy-section">
+    <h3>6. Gizlilik Şartları</h3>
+    <p>Müşteri bilgileri ve test sonuçları gizli tutulur. Kişisel veriler asla üçüncü taraflarla paylaşılmaz.</p>
+  </div>
+  
+  <div class="policy-section">
+    <h3>7. İletişim</h3>
+    <p>Politikamız hakkında sorularınız için: sonixhack06@gmail.com</p>
   </div>
 </div>
 
 <!-- İLETİŞİM -->
 <div class="page" id="page-contact">
-  <div class="wrap">
-    <div class="eyebrow">iletişime geçin</div>
-    <h2>Bir konuşma başlatın</h2>
-    <p style="color:var(--muted); font-size:.9rem; margin:8px 0 22px;">Sisteminiz ve neyin test edilmesini istediğiniz hakkında bilgi verin. Her şey başlamadan önce çalışmayı kapsamlandırmak için size geri döneceğiz.</p>
-    
-    <div class="contact-email">
-      <span>İletişim e-postası:</span>
-      <a href="mailto:sonixhack06@gmail.com">sonixhack06@gmail.com</a>
-    </div>
-
-    <form id="contactForm">
-      <div class="field"><label>İsim</label><input type="text" name="name" id="formName" required></div>
-      <div class="field"><label>İş e-postası</label><input type="email" name="email" id="formEmail" required></div>
-      <div class="field"><label>Hizmet türü</label><input type="text" name="service" id="formService" readonly style="background:var(--surface);"></div>
-      <div class="field"><label>Neyin test edilmesini istiyorsunuz?</label><textarea name="message" id="formMessage" required placeholder="örn. staging API'miz, bir web uygulaması, dahili bir araç — ve test etme yetkiniz olduğunu doğrulayın"></textarea></div>
-      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
-      <button type="submit" class="btn btn-amber">Gönder</button>
-      <p class="form-note">Bu form e-posta istemcinizi önceden doldurulmuş mesajla açar.</p>
-    </form>
+  <div class="eyebrow">iletişime geçin</div>
+  <h2>Bir konuşma başlatın</h2>
+  <p>Sisteminiz ve neyin test edilmesini istediğiniz hakkında bilgi verin.</p>
+  
+  <div class="contact-email">
+    İletişim e-postası: <a href="mailto:sonixhack06@gmail.com">sonixhack06@gmail.com</a>
   </div>
+
+  <form id="contactForm" onsubmit="return sendEmail(event)">
+    <div class="field"><label>İsim</label><input type="text" id="formName" required></div>
+    <div class="field"><label>İş e-postası</label><input type="email" id="formEmail" required></div>
+    <div class="field"><label>Hizmet türü</label><input type="text" id="formService" readonly style="background:#131419;"></div>
+    <div class="field"><label>Neyin test edilmesini istiyorsunuz?</label><textarea id="formMessage" required></textarea></div>
+    <button type="submit" class="btn btn-amber">Gönder</button>
+  </form>
 </div>
 
 <footer>
@@ -367,11 +377,83 @@
   <a href="mailto:sonixhack06@gmail.com">sonixhack06@gmail.com</a>
 </footer>
 
-<div class="toast" id="toast"></div>
-
 <script>
-  // Sayfa gösterimi
-  function showPage(pageName) {
-    // Tüm sayfaları gizle
-    document.querySelectorAll('.page').forEach(page => {
-      page.classList.remo
+function showPage(pageName) {
+  // Tüm sayfaları gizle
+  var pages = document.querySelectorAll('.page');
+  for (var i = 0; i < pages.length; i++) {
+    pages[i].classList.remove('active');
+  }
+  
+  // Seçilen sayfayı göster
+  var targetPage = document.getElementById('page-' + pageName);
+  if (targetPage) {
+    targetPage.classList.add('active');
+  }
+  
+  // Nav aktif sınıfını güncelle
+  var navLinks = document.querySelectorAll('nav a');
+  for (var i = 0; i < navLinks.length; i++) {
+    navLinks[i].classList.remove('active');
+  }
+  var activeNav = document.getElementById('nav-' + pageName);
+  if (activeNav) {
+    activeNav.classList.add('active');
+  }
+  
+  // Sayfayı en üste kaydır
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function goToContact(serviceName) {
+  var serviceField = document.getElementById('formService');
+  if (serviceField) {
+    serviceField.value = serviceName;
+  }
+  showPage('contact');
+}
+
+function sendEmail(event) {
+  event.preventDefault();
+  
+  var name = document.getElementById('formName').value;
+  var email = document.getElementById('formEmail').value;
+  var service = document.getElementById('formService').value;
+  var message = document.getElementById('formMessage').value;
+  
+  var subject = 'Güvenlik Testi Talebi - ' + (service || 'Genel') + ' - ' + name;
+  var body = message + '\n\nHizmet: ' + (service || 'Belirtilmedi') + '\nGönderen: ' + name + '\nE-posta: ' + email;
+  
+  window.location.href = 'mailto:sonixhack06@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  
+  return false;
+}
+
+// Sayfa yüklendiğinde adımları göster
+window.onload = function() {
+  var stepsContainer = document.getElementById('steps');
+  if (stepsContainer) {
+    var steps = [
+      { num: "01", title: "Kapsam görüşmesi", desc: "Her şey başlamadan önce hedefler, sınırlar ve angajman kurallarını belirliyoruz.", gate: "İmzalı yetki gerekli" },
+      { num: "02", title: "Test penceresi", desc: "Manuel ve otomatik tekniklerle anlaşılan kapsam dahilinde test yapıyoruz.", gate: "Yan hasar yok" },
+      { num: "03", title: "Raporlama", desc: "Bulgular, önem dereceleri ve düzeltme adımlarıyla detaylı rapor alıyorsunuz.", gate: "Bulgular önce size gider" },
+      { num: "04", title: "Yeniden test & kapanış", desc: "Düzeltmeleri doğruluyor ve bir değerlendirme görüşmesiyle angajmanı kapatıyoruz.", gate: "Bir ücretsiz yeniden test dahil" }
+    ];
+    
+    var html = '';
+    for (var i = 0; i < steps.length; i++) {
+      html += '<div class="step">' +
+              '<div class="step-num">' + steps[i].num + '</div>' +
+              '<div>' +
+              '<h3>' + steps[i].title + '</h3>' +
+              '<p>' + steps[i].desc + '</p>' +
+              '<span class="gate">✓ ' + steps[i].gate + '</span>' +
+              '</div>' +
+              '</div>';
+    }
+    stepsContainer.innerHTML = html;
+  }
+};
+</script>
+</body>
+</html>
