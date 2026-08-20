@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="tr" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'none'; frame-ancestors 'none';">
-<title>Sonix — authorized security testing &amp; developer tools</title>
+<title>Sonix — Yetkili güvenlik testi ve geliştirici araçları</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -34,14 +34,6 @@
   nav a{text-decoration:none; cursor:pointer; transition:color .15s;}
   nav a:hover{color:var(--text);}
 
-  .lang-select{
-    appearance:none; background:var(--surface); border:1px solid var(--line); color:var(--text);
-    padding:7px 28px 7px 10px; border-radius:6px; font-size:.78rem; cursor:pointer;
-    font-family:'JetBrains Mono',monospace; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b8d98' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-    background-repeat:no-repeat; background-position:right 8px center;
-  }
-  .lang-select:focus{outline:none; border-color:var(--amber);}
-
   .wrap{max-width:760px; margin:0 auto; padding:0 20px;}
   section{padding:56px 0; border-bottom:1px solid var(--line);}
   .eyebrow{font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--amber); margin-bottom:12px;}
@@ -64,7 +56,6 @@
     margin-top:26px; display:flex; gap:10px; align-items:flex-start; background:var(--surface);
     border:1px solid var(--line); border-left:3px solid var(--teal); border-radius:8px; padding:14px 16px; font-size:.83rem; color:var(--muted);
   }
-  [dir="rtl"] .authbar{border-left:none; border-right:3px solid var(--teal);}
   .authbar svg{width:16px; height:16px; color:var(--teal); flex-shrink:0; margin-top:2px;}
   .authbar strong{color:var(--text);}
 
@@ -77,7 +68,6 @@
 
   .steps{margin-top:24px; display:flex; flex-direction:column;}
   .step{display:grid; grid-template-columns:44px 1fr; gap:16px; padding:18px 0; border-bottom:1px solid var(--line); opacity:0; transform:translateX(-8px); animation:slide .45s ease forwards;}
-  [dir="rtl"] .step{transform:translateX(8px);}
   .step:last-child{border-bottom:none;}
   @keyframes slide{to{opacity:1; transform:translateX(0);}}
   .step-num{font-family:'JetBrains Mono',monospace; color:var(--amber); font-weight:700; font-size:.95rem; padding-top:2px;}
@@ -90,15 +80,12 @@
 
   .tool-row{display:flex; flex-direction:column; gap:12px; margin-top:22px;}
   .tool{background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--teal); border-radius:8px; padding:16px;}
-  [dir="rtl"] .tool{border-left:none; border-right:3px solid var(--teal);}
   .tool h3{font-size:.95rem; margin-bottom:6px;}
   .tool p{color:var(--muted); font-size:.84rem;}
   .tool-tag{font-family:'JetBrains Mono',monospace; font-size:.68rem; color:var(--teal); background:var(--teal-soft); padding:2px 7px; border-radius:5px; margin-left:8px;}
-  [dir="rtl"] .tool-tag{margin-left:0; margin-right:8px;}
 
   .trust p{color:var(--muted); font-size:.9rem; margin-bottom:14px; max-width:60ch;}
   .trust ul{color:var(--muted); font-size:.88rem; padding-left:18px; margin-bottom:14px;}
-  [dir="rtl"] .trust ul{padding-left:0; padding-right:18px;}
   .trust li{margin-bottom:6px;}
 
   .plans{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:24px;}
@@ -114,7 +101,6 @@
   .plan li::before{content:"✓"; color:var(--teal); font-weight:700;}
   .plan .btn{width:100%; text-align:center;}
   .txn-note{margin-top:22px; font-size:.8rem; color:var(--muted); background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--teal); border-radius:8px; padding:12px 14px;}
-  [dir="rtl"] .txn-note{border-left:none; border-right:3px solid var(--teal);}
 
   .field{margin-bottom:14px;}
   .field label{display:block; font-size:.8rem; color:var(--muted); margin-bottom:6px;}
@@ -130,12 +116,12 @@
     margin-bottom:22px; padding:14px 16px; background:var(--surface); border:1px solid var(--line);
     border-left:3px solid var(--amber); border-radius:8px; font-size:.9rem;
   }
-  [dir="rtl"] .contact-email{border-left:none; border-right:3px solid var(--amber);}
   .contact-email a{color:var(--amber); text-decoration:none; font-weight:600;}
   .contact-email a:hover{text-decoration:underline;}
 
   footer{padding:30px 20px; text-align:center; color:var(--muted); font-size:.8rem;}
-  footer a{color:var(--amber); text-decoration:none;}
+  footer a{color:var(--amber); text-decoration:none; cursor:pointer;}
+  footer a:hover{text-decoration:underline;}
 
   .toast{
     position:fixed; bottom:20px; left:50%; transform:translateX(-50%) translateY(20px);
@@ -143,6 +129,56 @@
     border-radius:8px; font-size:.82rem; z-index:50; opacity:0; pointer-events:none; transition:.25s ease;
   }
   .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  /* Modal Stilleri */
+  .modal-overlay{
+    position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,.75);
+    z-index:100; display:none; align-items:center; justify-content:center; padding:20px;
+    backdrop-filter:blur(4px);
+  }
+  .modal-overlay.active{display:flex;}
+  .modal{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    max-width:600px; width:100%; max-height:80vh; overflow-y:auto;
+    padding:30px; animation:modalIn .3s ease;
+  }
+  @keyframes modalIn{
+    from{opacity:0; transform:scale(.9) translateY(20px);}
+    to{opacity:1; transform:scale(1) translateY(0);}
+  }
+  .modal-header{
+    display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;
+    padding-bottom:15px; border-bottom:1px solid var(--line);
+  }
+  .modal-header h3{
+    font-size:1.3rem; color:var(--amber);
+  }
+  .modal-close{
+    background:none; border:none; color:var(--muted); font-size:1.5rem;
+    cursor:pointer; padding:5px; line-height:1; transition:color .2s;
+  }
+  .modal-close:hover{color:var(--text);}
+  .modal-body h4{
+    font-size:1rem; margin-bottom:10px; color:var(--text); font-family:'Space Grotesk',sans-serif;
+  }
+  .modal-body p{
+    color:var(--muted); font-size:.88rem; margin-bottom:16px; line-height:1.7;
+  }
+  .modal-body ul{
+    list-style:none; margin-bottom:20px;
+  }
+  .modal-body ul li{
+    color:var(--muted); font-size:.85rem; padding:8px 0;
+    border-bottom:1px solid var(--line); display:flex; gap:10px; align-items:flex-start;
+  }
+  .modal-body ul li::before{
+    content:"✓"; color:var(--teal); font-weight:700; flex-shrink:0; margin-top:2px;
+  }
+  .modal-body ul li:last-child{border-bottom:none;}
+  .modal-footer{
+    margin-top:20px; padding-top:15px; border-top:1px solid var(--line);
+    font-size:.8rem; color:var(--muted); text-align:center;
+  }
 </style>
 </head>
 <body>
@@ -150,161 +186,180 @@
 <header>
   <div class="brand">SONI<span>X</span></div>
   <nav>
-    <a data-scroll="services" data-i18n="nav.services">services</a>
-    <a data-scroll="transaction" data-i18n="nav.transaction">transaction</a>
-    <a data-scroll="tools" data-i18n="nav.tools">tools</a>
-    <a data-scroll="contact" data-i18n="nav.contact">contact</a>
+    <a data-scroll="services">hizmetler</a>
+    <a data-scroll="transaction">işlem</a>
+    <a data-scroll="tools">araçlar</a>
+    <a data-scroll="contact">iletişim</a>
   </nav>
-  <select class="lang-select" id="langSelect" aria-label="Language">
-    <option value="en">English</option>
-    <option value="tr">Türkçe</option>
-    <option value="ar">العربية</option>
-    <option value="fa">فارسی</option>
-    <option value="zh">中文</option>
-    <option value="ku">کوردی</option>
-  </select>
 </header>
 
 <div class="wrap">
 
   <section class="hero fade" id="hero">
-    <div class="eyebrow" data-i18n="hero.eyebrow">// offensive security, done with a signed scope</div>
-    <h1 data-i18n="hero.title">We break into systems you own — on purpose, with permission.</h1>
-    <p data-i18n="hero.desc">Sonix is a small security studio: authorized penetration testing and security reviews for teams who want to know what an attacker would find, plus a free library of practical developer tools we build along the way.</p>
+    <div class="eyebrow">// imzalı kapsam ile yapılan saldırı güvenliği</div>
+    <h1>Sahip olduğunuz sistemlere — bilerek ve izinle — sızıyoruz.</h1>
+    <p>Sonix küçük bir güvenlik stüdyosudur: saldırganın ne bulacağını bilmek isteyen ekipler için yetkili sızma testi ve güvenlik incelemeleri, ayrıca yol boyunca geliştirdiğimiz ücretsiz pratik geliştirici araçları kütüphanesi.</p>
     <div class="hero-actions">
-      <a class="btn btn-amber" data-scroll="contact" data-i18n="hero.cta1">Start an engagement</a>
-      <a class="btn btn-ghost" data-scroll="tools" data-i18n="hero.cta2">Browse the tools</a>
+      <a class="btn btn-amber" data-scroll="contact">Bir çalışma başlat</a>
+      <a class="btn btn-ghost" data-scroll="tools">Araçlara göz at</a>
     </div>
     <div class="authbar">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/><polyline points="9 12 11 14 15 10"/></svg>
-      <div><strong data-i18n="hero.authStrong">Every test starts with a signed authorization.</strong> <span data-i18n="hero.authText">We only test systems the client owns or has written permission to test. No exceptions.</span></div>
+      <div><strong>Her test imzalı bir yetki ile başlar.</strong> <span>Sadece müşterinin sahip olduğu veya test etmek için yazılı izni olan sistemleri test ederiz. İstisna yoktur.</span></div>
     </div>
   </section>
 
   <section id="services">
-    <div class="eyebrow" data-i18n="services.eyebrow">what we do</div>
-    <h2 data-i18n="services.title">Services</h2>
+    <div class="eyebrow">ne yapıyoruz</div>
+    <h2>Hizmetler</h2>
     <div class="grid2">
-      <div class="card"><h3 data-i18n="services.pentestTitle">🎯 Penetration testing</h3><p data-i18n="services.pentestDesc">Hands-on testing of web apps, APIs, and networks against a fixed, agreed scope. You get a plain-language report, not just a scanner dump.</p></div>
-      <div class="card"><h3 data-i18n="services.vulnTitle">🧪 Vulnerability assessment</h3><p data-i18n="services.vulnDesc">Automated + manual review to find known weaknesses before an attacker does, prioritized by real-world exploitability.</p></div>
-      <div class="card"><h3 data-i18n="services.codeTitle">📄 Secure code review</h3><p data-i18n="services.codeDesc">Line-by-line review of authentication, access control, and data handling in your codebase.</p></div>
-      <div class="card"><h3 data-i18n="services.trainTitle">🎓 Security training</h3><p data-i18n="services.trainDesc">Practical workshops for dev teams — how the vulnerabilities we find actually get exploited, and how to stop shipping them.</p></div>
+      <div class="card"><h3>🎯 Sızma testi</h3><p>Web uygulamaları, API'ler ve ağların sabit, anlaşılmış bir kapsamda elle test edilmesi. Sadece tarayıcı çıktısı değil, anlaşılır bir rapor alırsınız.</p></div>
+      <div class="card"><h3>🧪 Güvenlik açığı değerlendirmesi</h3><p>Saldırgan bulmadan önce bilinen zayıflıkları bulmak için otomatik + manuel inceleme, gerçek dünya istismar edilebilirliğine göre önceliklendirilir.</p></div>
+      <div class="card"><h3>📄 Güvenli kod incelemesi</h3><p>Kod tabanınızdaki kimlik doğrulama, erişim kontrolü ve veri işleme satır satır incelenir.</p></div>
+      <div class="card"><h3>🎓 Güvenlik eğitimi</h3><p>Geliştirici ekipleri için pratik atölyeler — bulduğumuz güvenlik açıklarının nasıl istismar edildiği ve bunları göndermeyi nasıl durduracağınız.</p></div>
     </div>
   </section>
 
   <section id="process">
-    <div class="eyebrow" data-i18n="process.eyebrow">how an engagement runs</div>
-    <h2 data-i18n="process.title">Process</h2>
-    <div class="steps" id="steps"><!-- injected --></div>
+    <div class="eyebrow">bir çalışma nasıl yürür</div>
+    <h2>Süreç</h2>
+    <div class="steps" id="steps"></div>
   </section>
 
   <section class="trust" id="trust">
-    <div class="eyebrow" data-i18n="trust.eyebrow">the fine print, up front</div>
-    <h2 data-i18n="trust.title">Responsible use</h2>
-    <p data-i18n="trust.intro">We test systems, not people, and only with explicit written authorization from the system's owner.</p>
+    <div class="eyebrow">ince yazı, önden</div>
+    <h2>Sorumlu kullanım</h2>
+    <p>İnsanları değil sistemleri test ederiz ve sadece sistem sahibinin açık yazılı izniyle.</p>
     <ul>
-      <li data-i18n="trust.li1">No engagement starts without a signed scope of work.</li>
-      <li data-i18n="trust.li2">We follow responsible disclosure — findings go to you first, always.</li>
-      <li data-i18n="trust.li3">We don't build or distribute tools intended to attack systems without the owner's consent (no spam/flood tools, no unauthorized tracking tools).</li>
+      <li>İmzalı bir iş kapsamı olmadan hiçbir çalışma başlamaz.</li>
+      <li>Sorumlu ifşayı takip ederiz — bulgular her zaman önce size gider.</li>
+      <li>Sahibinin izni olmadan sistemlere saldırmak için tasarlanmış araçlar üretmiyor veya dağıtmıyoruz (spam/flood araçları, izinsiz takip araçları yok).</li>
     </ul>
   </section>
 
   <section id="transaction">
-    <div class="eyebrow" data-i18n="pricing.eyebrow">book an engagement</div>
-    <h2 data-i18n="pricing.title">Pricing</h2>
-    <p style="color:var(--muted); font-size:.9rem; margin-top:8px;" data-i18n="pricing.intro">Flat starting rates for common engagement sizes. Every quote is finalized after the scoping call — final price depends on scope, not headcount.</p>
+    <div class="eyebrow">bir çalışma rezerve et</div>
+    <h2>Fiyatlandırma</h2>
+    <p style="color:var(--muted); font-size:.9rem; margin-top:8px;">Yaygın çalışma boyutları için sabit başlangıç oranları. Her teklif kapsam görüşmesinden sonra kesinleşir — nihai fiyat personel sayısına değil kapsama bağlıdır.</p>
     <div class="plans">
       <div class="plan">
-        <div class="plan-name" data-i18n="pricing.p1name">Discovery scan</div>
-        <div class="plan-price">$900<span data-i18n="pricing.p1unit">&nbsp;/ one-time</span></div>
+        <div class="plan-name">Keşif taraması</div>
+        <div class="plan-price">$900<span> / tek seferlik</span></div>
         <ul>
-          <li data-i18n="pricing.p1a">Automated + light manual review</li>
-          <li data-i18n="pricing.p1b">Single application or API</li>
-          <li data-i18n="pricing.p1c">Summary report, 3 business days</li>
+          <li>Otomatik + hafif manuel inceleme</li>
+          <li>Tek uygulama veya API</li>
+          <li>Özet rapor, 3 iş günü</li>
         </ul>
-        <a class="btn btn-ghost" data-scroll="contact" data-i18n="pricing.cta">Request a quote</a>
+        <a class="btn btn-ghost" data-scroll="contact">Teklif iste</a>
       </div>
       <div class="plan featured">
-        <div class="plan-name" data-i18n="pricing.p2name">Standard pentest</div>
-        <div class="plan-price">$4,200<span data-i18n="pricing.p2unit">&nbsp;/ engagement</span></div>
+        <div class="plan-name">Standart sızma testi</div>
+        <div class="plan-price">$4,200<span> / çalışma</span></div>
         <ul>
-          <li data-i18n="pricing.p2a">Full manual + automated testing</li>
-          <li data-i18n="pricing.p2b">Up to 3 systems in scope</li>
-          <li data-i18n="pricing.p2c">Detailed report + 1 free retest</li>
-          <li data-i18n="pricing.p2d">Debrief call with your team</li>
+          <li>Tam manuel + otomatik test</li>
+          <li>Kapsamda 3 sisteme kadar</li>
+          <li>Detaylı rapor + 1 ücretsiz yeniden test</li>
+          <li>Ekibinizle değerlendirme görüşmesi</li>
         </ul>
-        <a class="btn btn-amber" data-scroll="contact" data-i18n="pricing.cta">Request a quote</a>
+        <a class="btn btn-amber" data-scroll="contact">Teklif iste</a>
       </div>
       <div class="plan">
-        <div class="plan-name" data-i18n="pricing.p3name">Ongoing retainer</div>
-        <div class="plan-price" data-i18n="pricing.p3price">Custom<span data-i18n="pricing.p3unit">&nbsp;/ month</span></div>
+        <div class="plan-name">Sürekli hizmet</div>
+        <div class="plan-price">Özel<span> / ay</span></div>
         <ul>
-          <li data-i18n="pricing.p3a">Recurring testing cadence</li>
-          <li data-i18n="pricing.p3b">Priority response window</li>
-          <li data-i18n="pricing.p3c">Included code reviews</li>
+          <li>Yinelenen test düzeni</li>
+          <li>Öncelikli yanıt penceresi</li>
+          <li>Dahil kod incelemeleri</li>
         </ul>
-        <a class="btn btn-ghost" data-scroll="contact" data-i18n="pricing.cta">Request a quote</a>
+        <a class="btn btn-ghost" data-scroll="contact">Teklif iste</a>
       </div>
     </div>
-    <div class="txn-note" data-i18n="pricing.note">Payments aren't processed on this page. Once a scope is signed, invoices go out through a real payment processor (e.g. Stripe Invoicing) — nothing here charges a card.</div>
+    <div class="txn-note">Ödemeler bu sayfada işlenmez. Kapsam imzalandıktan sonra faturalar gerçek bir ödeme işlemcisi (örn. Stripe Invoicing) üzerinden gönderilir — burada hiçbir şey karttan ücret almaz.</div>
   </section>
 
   <section id="tools">
-    <div class="eyebrow teal" data-i18n="tools.eyebrow">// free to use</div>
-    <h2 data-i18n="tools.title">Developer tools</h2>
-    <p style="color:var(--muted); font-size:.9rem; margin-top:8px;" data-i18n="tools.intro">Small utilities we've built for our own engagements, released for anyone to use on systems they control.</p>
+    <div class="eyebrow teal">// ücretsiz kullanım</div>
+    <h2>Geliştirici araçları</h2>
+    <p style="color:var(--muted); font-size:.9rem; margin-top:8px;">Kendi çalışmalarımız için geliştirdiğimiz, kontrol ettikleri sistemlerde herkesin kullanımına sunduğumuz küçük yardımcı programlar.</p>
     <div class="tool-row">
-      <div class="tool"><h3><span data-i18n="tools.t1title">Site health checker</span> <span class="tool-tag">python</span></h3><p data-i18n="tools.t1desc">Checks HTTP status and response time for a list of your own URLs.</p></div>
-      <div class="tool"><h3><span data-i18n="tools.t2title">Password strength meter</span> <span class="tool-tag">web</span></h3><p data-i18n="tools.t2desc">Runs entirely in your browser — nothing you type is sent anywhere.</p></div>
-      <div class="tool"><h3><span data-i18n="tools.t3title">IP &amp; geolocation lookup</span> <span class="tool-tag">python</span></h3><p data-i18n="tools.t3desc">Quick diagnostic lookup for your own infrastructure or network debugging.</p></div>
+      <div class="tool"><h3>Site sağlık kontrolü <span class="tool-tag">python</span></h3><p>Kendi URL'lerinizin listesi için HTTP durumu ve yanıt süresini kontrol eder.</p></div>
+      <div class="tool"><h3>Şifre gücü ölçer <span class="tool-tag">web</span></h3><p>Tamamen tarayıcınızda çalışır — yazdığınız hiçbir şey hiçbir yere gönderilmez.</p></div>
+      <div class="tool"><h3>IP ve konum sorgulama <span class="tool-tag">python</span></h3><p>Kendi altyapınız veya ağ hata ayıklaması için hızlı tanılama sorgusu.</p></div>
     </div>
-    <p style="margin-top:16px; font-size:.85rem; color:var(--muted);" data-i18n="tools.footer">Full library and copy-paste code: see the Sonix tools archive.</p>
+    <p style="margin-top:16px; font-size:.85rem; color:var(--muted);">Tam kütüphane ve kopyala-yapıştır kodu: Sonix araç arşivine bakın.</p>
   </section>
 
   <section id="contact">
-    <div class="eyebrow" data-i18n="contact.eyebrow">get in touch</div>
-    <h2 data-i18n="contact.title">Start a conversation</h2>
-    <p style="color:var(--muted); font-size:.9rem; margin:8px 0 22px;" data-i18n="contact.intro">Tell us about your system and what you want tested. We'll follow up to scope the engagement before anything begins.</p>
+    <div class="eyebrow">iletişime geçin</div>
+    <h2>Bir konuşma başlatın</h2>
+    <p style="color:var(--muted); font-size:.9rem; margin:8px 0 22px;">Sisteminiz ve neyin test edilmesini istediğiniz hakkında bilgi verin. Her şey başlamadan önce çalışmayı kapsamlandırmak için size geri döneceğiz.</p>
     
     <div class="contact-email">
-      <span data-i18n="contact.emailLabel">Contact email:</span>
+      <span>İletişim e-postası:</span>
       <a href="mailto:sonixhack06@gmail.com">sonixhack06@gmail.com</a>
     </div>
 
     <form id="contactForm">
-      <div class="field"><label data-i18n="contact.name">Name</label><input type="text" name="name" id="formName" required></div>
-      <div class="field"><label data-i18n="contact.email">Work email</label><input type="email" name="email" id="formEmail" required></div>
-      <div class="field"><label data-i18n="contact.message">What do you want tested?</label><textarea name="message" id="formMessage" required data-i18n-placeholder="contact.placeholder" placeholder="e.g. our staging API, a web app, an internal tool — and confirm you're authorized to have it tested"></textarea></div>
+      <div class="field"><label>İsim</label><input type="text" name="name" id="formName" required></div>
+      <div class="field"><label>İş e-postası</label><input type="email" name="email" id="formEmail" required></div>
+      <div class="field"><label>Neyin test edilmesini istiyorsunuz?</label><textarea name="message" id="formMessage" required placeholder="örn. staging API'miz, bir web uygulaması, dahili bir araç — ve test etme yetkiniz olduğunu doğrulayın"></textarea></div>
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
-      <button type="submit" class="btn btn-amber" data-i18n="contact.send">Send</button>
-      <p class="form-note" data-i18n="contact.note">This form opens your email client with the message pre-filled. Alternatively, you can email us directly.</p>
+      <button type="submit" class="btn btn-amber">Gönder</button>
+      <p class="form-note">Bu form e-posta istemcinizi önceden doldurulmuş mesajla açar. Alternatif olarak bize doğrudan e-posta gönderebilirsiniz.</p>
     </form>
   </section>
 
 </div>
 
 <footer>
-  <span data-i18n="footer.text">Sonix — authorized security testing &amp; developer tools.</span>
-  <a data-scroll="trust" data-i18n="footer.link">responsible use policy</a>
+  <span>Sonix — Yetkili güvenlik testi ve geliştirici araçları.</span>
+  <a id="policyLink">sorumlu kullanım politikası</a>
 </footer>
+
+<!-- Modal -->
+<div class="modal-overlay" id="policyModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Sorumlu Kullanım Politikası</h3>
+      <button class="modal-close" id="modalClose">&times;</button>
+    </div>
+    <div class="modal-body">
+      <h4>1. Yetkilendirme</h4>
+      <p>Sonix olarak yalnızca yazılı izin belgesi olan sistemlerde test gerçekleştiririz. Her çalışma, kapsamı açıkça belirten imzalı bir sözleşme ile başlar. Müşterinin sistem üzerinde test yapma yetkisine sahip olduğunu beyan etmesi zorunludur.</p>
+      
+      <h4>2. Kapsam Sınırları</h4>
+      <p>Test faaliyetleri yalnızca sözleşmede belirtilen IP adresleri, alan adları, uygulamalar ve sistemlerle sınırlıdır. Kapsam dışındaki hiçbir sisteme dokunulmaz.</p>
+      
+      <h4>3. Veri Gizliliği</h4>
+      <p>Test sırasında elde edilen tüm veriler gizli tutulur. Bulgular yalnızca müşteri ile paylaşılır ve üçüncü taraflarla paylaşılmaz.</p>
+      
+      <h4>4. Sorumlu İfşa</h4>
+      <p>Tespit edilen güvenlik açıkları önce müşteriye bildirilir. Müşterinin onayı olmadan hiçbir bulgu kamuoyuyla paylaşılmaz.</p>
+      
+      <h4>5. Araç Kullanımı</h4>
+      <p>Geliştirdiğimiz araçlar yalnızca yasal ve etik amaçlar içindir. Sahibinin izni olmadan sistemlere saldırmak için tasarlanmış araçlar üretmiyor veya dağıtmıyoruz.</p>
+      
+      <h4>6. Yasal Uyumluluk</h4>
+      <p>Tüm çalışmalar yürürlükteki yasalara ve düzenlemelere uygun olarak gerçekleştirilir. Yasadışı faaliyet talepleri reddedilir.</p>
+      
+      <h4>7. Eğitim ve Farkındalık</h4>
+      <p>Amacımız güvenliği artırmaktır. Eğitimlerimiz ve araçlarımız, geliştiricilerin daha güvenli sistemler inşa etmesine yardımcı olmayı hedefler.</p>
+      
+      <h4>8. İletişim</h4>
+      <p>Politikamız hakkında sorularınız için: <a href="mailto:sonixhack06@gmail.com" style="color:var(--amber); text-decoration:none;">sonixhack06@gmail.com</a></p>
+    </div>
+    <div class="modal-footer">
+      Son güncelleme: 2024
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
 (() => {
-  const translations = {
-    en: {
-      "nav.services": "services",
-      "nav.transaction": "transaction",
-      "nav.tools": "tools",
-      "nav.contact": "contact",
-      "hero.eyebrow": "// offensive security, done with a signed scope",
-      "hero.title": "We break into systems you own — on purpose, with permission.",
-      "hero.desc": "Sonix is a small security studio: authorized penetration testing and security reviews for teams who want to know what an attacker would find, plus a free library of practical developer tools we build along the way.",
-      "hero.cta1": "Start an engagement",
-      "hero.cta2": "Browse the tools",
-      "hero.authStrong": "Every test starts with a signed authorization.",
-      "hero.authText": "We only test systems the client owns or has written permission to test. No exceptions.",
-      "services.eyebrow": "what we do",
-      "services.title": "Services",
-      "services.pentestTitle": "🎯 Penetration testing",
-      "services.pentestDesc": "Hands-on testing of web apps, APIs, and networks again
+  // Adımları render et
+  const stepsContainer = document.getElementById('steps');
+  const steps = [
+    { num: "01", title: "Kapsam görüşmesi", desc: "Her şey başlamadan önce hedefler, sınırlar ve angajman kurallarını belirliyoruz.", gate: "İmzalı yetki gerekli" },
+    { num: "02", title: "Test penceresi", desc: "Manuel ve otomatik tekniklerle anlaşılan kapsam
