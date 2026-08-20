@@ -1,35 +1,310 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Görsel</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        html, body {
-            width: 100%;
-            height: 100%;
-            background-color: #000000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-        }
-        img {
-            max-width: 100%;
-            max-height: 100vh;
-            object-fit: contain; /* Görsel oranını bozmadan ekrana oturtur */
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'none'; frame-ancestors 'none';">
+<title>Sonix — authorized security testing &amp; developer tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0c10; --surface:#131419; --surface-alt:#191b22; --line:#26282f;
+    --text:#e8e9ee; --muted:#8b8d98;
+    --amber:#f0b429; --amber-soft:rgba(240,180,41,.1);
+    --teal:#3ecf8e; --teal-soft:rgba(62,207,142,.1);
+    --danger:#f0665a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.6;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif; font-weight:600; letter-spacing:-.01em;}
+  code,.mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;}
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:.01ms !important; transition-duration:.01ms !important;} }
+  .fade{opacity:0; transform:translateY(10px); animation:up .5s ease forwards;}
+  @keyframes up{to{opacity:1; transform:translateY(0);}}
+
+  header{
+    position:sticky; top:0; z-index:40; background:rgba(11,12,16,.88); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line); padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  }
+  .brand{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.1rem; letter-spacing:.2px;}
+  .brand span{color:var(--amber);}
+  nav{display:flex; gap:18px; font-size:.82rem; color:var(--muted); flex-wrap:wrap;}
+  nav a{text-decoration:none; cursor:pointer; transition:color .15s;}
+  nav a:hover{color:var(--text);}
+
+  .lang-select{
+    appearance:none; background:var(--surface); border:1px solid var(--line); color:var(--text);
+    padding:7px 28px 7px 10px; border-radius:6px; font-size:.78rem; cursor:pointer;
+    font-family:'JetBrains Mono',monospace; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b8d98' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 8px center;
+  }
+  .lang-select:focus{outline:none; border-color:var(--amber);}
+
+  .wrap{max-width:760px; margin:0 auto; padding:0 20px;}
+  section{padding:56px 0; border-bottom:1px solid var(--line);}
+  .eyebrow{font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--amber); margin-bottom:12px;}
+  .eyebrow.teal{color:var(--teal);}
+
+  .hero h1{font-size:2.2rem; line-height:1.18; max-width:20ch; margin-bottom:16px;}
+  .hero p{color:var(--muted); max-width:52ch; margin-bottom:26px;}
+  .hero-actions{display:flex; gap:10px; flex-wrap:wrap;}
+  .btn{
+    padding:11px 18px; border-radius:8px; font-size:.85rem; font-weight:600; cursor:pointer;
+    border:1px solid transparent; display:inline-block; transition:transform .12s, filter .12s, border-color .15s;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-amber{background:var(--amber); color:#12130f;}
+  .btn-amber:hover{filter:brightness(1.08);}
+  .btn-ghost{background:none; border-color:var(--line); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--amber);}
+
+  .authbar{
+    margin-top:26px; display:flex; gap:10px; align-items:flex-start; background:var(--surface);
+    border:1px solid var(--line); border-left:3px solid var(--teal); border-radius:8px; padding:14px 16px; font-size:.83rem; color:var(--muted);
+  }
+  [dir="rtl"] .authbar{border-left:none; border-right:3px solid var(--teal);}
+  .authbar svg{width:16px; height:16px; color:var(--teal); flex-shrink:0; margin-top:2px;}
+  .authbar strong{color:var(--text);}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:22px;}
+  @media (max-width:560px){.grid2{grid-template-columns:1fr;}}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:18px; transition:border-color .2s, transform .2s;}
+  .card:hover{border-color:var(--amber); transform:translateY(-2px);}
+  .card h3{font-size:1rem; margin-bottom:8px; display:flex; align-items:center; gap:8px;}
+  .card p{color:var(--muted); font-size:.85rem;}
+
+  .steps{margin-top:24px; display:flex; flex-direction:column;}
+  .step{display:grid; grid-template-columns:44px 1fr; gap:16px; padding:18px 0; border-bottom:1px solid var(--line); opacity:0; transform:translateX(-8px); animation:slide .45s ease forwards;}
+  [dir="rtl"] .step{transform:translateX(8px);}
+  .step:last-child{border-bottom:none;}
+  @keyframes slide{to{opacity:1; transform:translateX(0);}}
+  .step-num{font-family:'JetBrains Mono',monospace; color:var(--amber); font-weight:700; font-size:.95rem; padding-top:2px;}
+  .step h3{font-size:.98rem; margin-bottom:4px;}
+  .step p{color:var(--muted); font-size:.85rem;}
+  .gate{
+    display:inline-flex; align-items:center; gap:6px; margin-top:8px; font-family:'JetBrains Mono',monospace;
+    font-size:.72rem; color:var(--teal); background:var(--teal-soft); padding:4px 9px; border-radius:5px;
+  }
+
+  .tool-row{display:flex; flex-direction:column; gap:12px; margin-top:22px;}
+  .tool{background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--teal); border-radius:8px; padding:16px;}
+  [dir="rtl"] .tool{border-left:none; border-right:3px solid var(--teal);}
+  .tool h3{font-size:.95rem; margin-bottom:6px;}
+  .tool p{color:var(--muted); font-size:.84rem;}
+  .tool-tag{font-family:'JetBrains Mono',monospace; font-size:.68rem; color:var(--teal); background:var(--teal-soft); padding:2px 7px; border-radius:5px; margin-left:8px;}
+  [dir="rtl"] .tool-tag{margin-left:0; margin-right:8px;}
+
+  .trust p{color:var(--muted); font-size:.9rem; margin-bottom:14px; max-width:60ch;}
+  .trust ul{color:var(--muted); font-size:.88rem; padding-left:18px; margin-bottom:14px;}
+  [dir="rtl"] .trust ul{padding-left:0; padding-right:18px;}
+  .trust li{margin-bottom:6px;}
+
+  .plans{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:24px;}
+  @media (max-width:640px){.plans{grid-template-columns:1fr;}}
+  .plan{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:20px; display:flex; flex-direction:column; transition:border-color .2s, transform .2s;}
+  .plan:hover{border-color:var(--amber); transform:translateY(-2px);}
+  .plan.featured{border-color:var(--amber); background:linear-gradient(180deg, var(--amber-soft), var(--surface) 60%);}
+  .plan-name{font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--muted); margin-bottom:6px; text-transform:uppercase; letter-spacing:.05em;}
+  .plan-price{font-family:'Space Grotesk',sans-serif; font-size:1.5rem; font-weight:700; margin-bottom:12px;}
+  .plan-price span{font-size:.75rem; color:var(--muted); font-weight:400;}
+  .plan ul{list-style:none; margin-bottom:18px; flex:1;}
+  .plan li{font-size:.82rem; color:var(--muted); padding:5px 0; display:flex; gap:7px;}
+  .plan li::before{content:"✓"; color:var(--teal); font-weight:700;}
+  .plan .btn{width:100%; text-align:center;}
+  .txn-note{margin-top:22px; font-size:.8rem; color:var(--muted); background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--teal); border-radius:8px; padding:12px 14px;}
+  [dir="rtl"] .txn-note{border-left:none; border-right:3px solid var(--teal);}
+
+  .field{margin-bottom:14px;}
+  .field label{display:block; font-size:.8rem; color:var(--muted); margin-bottom:6px;}
+  .field input, .field textarea{
+    width:100%; padding:11px 12px; background:var(--surface-alt); border:1px solid var(--line);
+    color:var(--text); border-radius:7px; font-size:.88rem; outline:none; font-family:inherit; transition:border-color .15s;
+  }
+  .field input:focus, .field textarea:focus{border-color:var(--amber);}
+  .field textarea{min-height:100px; resize:vertical;}
+  .hp{position:absolute; left:-9999px;}
+  .form-note{font-size:.78rem; color:var(--muted); margin-top:10px;}
+  .contact-email{
+    margin-bottom:22px; padding:14px 16px; background:var(--surface); border:1px solid var(--line);
+    border-left:3px solid var(--amber); border-radius:8px; font-size:.9rem;
+  }
+  [dir="rtl"] .contact-email{border-left:none; border-right:3px solid var(--amber);}
+  .contact-email a{color:var(--amber); text-decoration:none; font-weight:600;}
+  .contact-email a:hover{text-decoration:underline;}
+
+  footer{padding:30px 20px; text-align:center; color:var(--muted); font-size:.8rem;}
+  footer a{color:var(--amber); text-decoration:none;}
+
+  .toast{
+    position:fixed; bottom:20px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--surface); border:1px solid var(--amber); color:var(--text); padding:10px 18px;
+    border-radius:8px; font-size:.82rem; z-index:50; opacity:0; pointer-events:none; transition:.25s ease;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+</style>
 </head>
 <body>
 
-    <img src="https://i.ibb.co/gLMGTqHf/news-img-64861.jpg" alt="Görsel">
+<header>
+  <div class="brand">SONI<span>X</span></div>
+  <nav>
+    <a data-scroll="services" data-i18n="nav.services">services</a>
+    <a data-scroll="transaction" data-i18n="nav.transaction">transaction</a>
+    <a data-scroll="tools" data-i18n="nav.tools">tools</a>
+    <a data-scroll="contact" data-i18n="nav.contact">contact</a>
+  </nav>
+  <select class="lang-select" id="langSelect" aria-label="Language">
+    <option value="en">English</option>
+    <option value="tr">Türkçe</option>
+    <option value="ar">العربية</option>
+    <option value="fa">فارسی</option>
+    <option value="zh">中文</option>
+    <option value="ku">کوردی</option>
+  </select>
+</header>
 
-</body>
-</html>
+<div class="wrap">
 
+  <section class="hero fade" id="hero">
+    <div class="eyebrow" data-i18n="hero.eyebrow">// offensive security, done with a signed scope</div>
+    <h1 data-i18n="hero.title">We break into systems you own — on purpose, with permission.</h1>
+    <p data-i18n="hero.desc">Sonix is a small security studio: authorized penetration testing and security reviews for teams who want to know what an attacker would find, plus a free library of practical developer tools we build along the way.</p>
+    <div class="hero-actions">
+      <a class="btn btn-amber" data-scroll="contact" data-i18n="hero.cta1">Start an engagement</a>
+      <a class="btn btn-ghost" data-scroll="tools" data-i18n="hero.cta2">Browse the tools</a>
+    </div>
+    <div class="authbar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/><polyline points="9 12 11 14 15 10"/></svg>
+      <div><strong data-i18n="hero.authStrong">Every test starts with a signed authorization.</strong> <span data-i18n="hero.authText">We only test systems the client owns or has written permission to test. No exceptions.</span></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="eyebrow" data-i18n="services.eyebrow">what we do</div>
+    <h2 data-i18n="services.title">Services</h2>
+    <div class="grid2">
+      <div class="card"><h3 data-i18n="services.pentestTitle">🎯 Penetration testing</h3><p data-i18n="services.pentestDesc">Hands-on testing of web apps, APIs, and networks against a fixed, agreed scope. You get a plain-language report, not just a scanner dump.</p></div>
+      <div class="card"><h3 data-i18n="services.vulnTitle">🧪 Vulnerability assessment</h3><p data-i18n="services.vulnDesc">Automated + manual review to find known weaknesses before an attacker does, prioritized by real-world exploitability.</p></div>
+      <div class="card"><h3 data-i18n="services.codeTitle">📄 Secure code review</h3><p data-i18n="services.codeDesc">Line-by-line review of authentication, access control, and data handling in your codebase.</p></div>
+      <div class="card"><h3 data-i18n="services.trainTitle">🎓 Security training</h3><p data-i18n="services.trainDesc">Practical workshops for dev teams — how the vulnerabilities we find actually get exploited, and how to stop shipping them.</p></div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="eyebrow" data-i18n="process.eyebrow">how an engagement runs</div>
+    <h2 data-i18n="process.title">Process</h2>
+    <div class="steps" id="steps"><!-- injected --></div>
+  </section>
+
+  <section class="trust" id="trust">
+    <div class="eyebrow" data-i18n="trust.eyebrow">the fine print, up front</div>
+    <h2 data-i18n="trust.title">Responsible use</h2>
+    <p data-i18n="trust.intro">We test systems, not people, and only with explicit written authorization from the system's owner.</p>
+    <ul>
+      <li data-i18n="trust.li1">No engagement starts without a signed scope of work.</li>
+      <li data-i18n="trust.li2">We follow responsible disclosure — findings go to you first, always.</li>
+      <li data-i18n="trust.li3">We don't build or distribute tools intended to attack systems without the owner's consent (no spam/flood tools, no unauthorized tracking tools).</li>
+    </ul>
+  </section>
+
+  <section id="transaction">
+    <div class="eyebrow" data-i18n="pricing.eyebrow">book an engagement</div>
+    <h2 data-i18n="pricing.title">Pricing</h2>
+    <p style="color:var(--muted); font-size:.9rem; margin-top:8px;" data-i18n="pricing.intro">Flat starting rates for common engagement sizes. Every quote is finalized after the scoping call — final price depends on scope, not headcount.</p>
+    <div class="plans">
+      <div class="plan">
+        <div class="plan-name" data-i18n="pricing.p1name">Discovery scan</div>
+        <div class="plan-price">$900<span data-i18n="pricing.p1unit">&nbsp;/ one-time</span></div>
+        <ul>
+          <li data-i18n="pricing.p1a">Automated + light manual review</li>
+          <li data-i18n="pricing.p1b">Single application or API</li>
+          <li data-i18n="pricing.p1c">Summary report, 3 business days</li>
+        </ul>
+        <a class="btn btn-ghost" data-scroll="contact" data-i18n="pricing.cta">Request a quote</a>
+      </div>
+      <div class="plan featured">
+        <div class="plan-name" data-i18n="pricing.p2name">Standard pentest</div>
+        <div class="plan-price">$4,200<span data-i18n="pricing.p2unit">&nbsp;/ engagement</span></div>
+        <ul>
+          <li data-i18n="pricing.p2a">Full manual + automated testing</li>
+          <li data-i18n="pricing.p2b">Up to 3 systems in scope</li>
+          <li data-i18n="pricing.p2c">Detailed report + 1 free retest</li>
+          <li data-i18n="pricing.p2d">Debrief call with your team</li>
+        </ul>
+        <a class="btn btn-amber" data-scroll="contact" data-i18n="pricing.cta">Request a quote</a>
+      </div>
+      <div class="plan">
+        <div class="plan-name" data-i18n="pricing.p3name">Ongoing retainer</div>
+        <div class="plan-price" data-i18n="pricing.p3price">Custom<span data-i18n="pricing.p3unit">&nbsp;/ month</span></div>
+        <ul>
+          <li data-i18n="pricing.p3a">Recurring testing cadence</li>
+          <li data-i18n="pricing.p3b">Priority response window</li>
+          <li data-i18n="pricing.p3c">Included code reviews</li>
+        </ul>
+        <a class="btn btn-ghost" data-scroll="contact" data-i18n="pricing.cta">Request a quote</a>
+      </div>
+    </div>
+    <div class="txn-note" data-i18n="pricing.note">Payments aren't processed on this page. Once a scope is signed, invoices go out through a real payment processor (e.g. Stripe Invoicing) — nothing here charges a card.</div>
+  </section>
+
+  <section id="tools">
+    <div class="eyebrow teal" data-i18n="tools.eyebrow">// free to use</div>
+    <h2 data-i18n="tools.title">Developer tools</h2>
+    <p style="color:var(--muted); font-size:.9rem; margin-top:8px;" data-i18n="tools.intro">Small utilities we've built for our own engagements, released for anyone to use on systems they control.</p>
+    <div class="tool-row">
+      <div class="tool"><h3><span data-i18n="tools.t1title">Site health checker</span> <span class="tool-tag">python</span></h3><p data-i18n="tools.t1desc">Checks HTTP status and response time for a list of your own URLs.</p></div>
+      <div class="tool"><h3><span data-i18n="tools.t2title">Password strength meter</span> <span class="tool-tag">web</span></h3><p data-i18n="tools.t2desc">Runs entirely in your browser — nothing you type is sent anywhere.</p></div>
+      <div class="tool"><h3><span data-i18n="tools.t3title">IP &amp; geolocation lookup</span> <span class="tool-tag">python</span></h3><p data-i18n="tools.t3desc">Quick diagnostic lookup for your own infrastructure or network debugging.</p></div>
+    </div>
+    <p style="margin-top:16px; font-size:.85rem; color:var(--muted);" data-i18n="tools.footer">Full library and copy-paste code: see the Sonix tools archive.</p>
+  </section>
+
+  <section id="contact">
+    <div class="eyebrow" data-i18n="contact.eyebrow">get in touch</div>
+    <h2 data-i18n="contact.title">Start a conversation</h2>
+    <p style="color:var(--muted); font-size:.9rem; margin:8px 0 22px;" data-i18n="contact.intro">Tell us about your system and what you want tested. We'll follow up to scope the engagement before anything begins.</p>
+    
+    <div class="contact-email">
+      <span data-i18n="contact.emailLabel">Contact email:</span>
+      <a href="mailto:sonixhack06@gmail.com">sonixhack06@gmail.com</a>
+    </div>
+
+    <form id="contactForm">
+      <div class="field"><label data-i18n="contact.name">Name</label><input type="text" name="name" id="formName" required></div>
+      <div class="field"><label data-i18n="contact.email">Work email</label><input type="email" name="email" id="formEmail" required></div>
+      <div class="field"><label data-i18n="contact.message">What do you want tested?</label><textarea name="message" id="formMessage" required data-i18n-placeholder="contact.placeholder" placeholder="e.g. our staging API, a web app, an internal tool — and confirm you're authorized to have it tested"></textarea></div>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
+      <button type="submit" class="btn btn-amber" data-i18n="contact.send">Send</button>
+      <p class="form-note" data-i18n="contact.note">This form opens your email client with the message pre-filled. Alternatively, you can email us directly.</p>
+    </form>
+  </section>
+
+</div>
+
+<footer>
+  <span data-i18n="footer.text">Sonix — authorized security testing &amp; developer tools.</span>
+  <a data-scroll="trust" data-i18n="footer.link">responsible use policy</a>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const translations = {
+    en: {
+      "nav.services": "services",
+      "nav.transaction": "transaction",
+      "nav.tools": "tools",
+      "nav.contact": "contact",
+      "hero.eyebrow": "// offensive security, done with a signed scope",
+      "hero.title": "We break into systems you own — on purpose, with permission.",
+      "hero.desc": "Sonix is a small security studio: authorized penetration testing and security reviews for teams who want to know what an attacker would find, plus a free library of practical developer tools we build along the way.",
+      "hero.cta1": "Start an engagement",
+      "hero.cta2": "Browse the tools",
+      "hero.authStrong": "Every test starts with a signed authorization.",
+      "hero.authText": "We only test systems the client owns or has written permission to test. No exceptions.",
+      "services.eyebrow": "what we do",
+      "services.title": "Services",
+      "services.pentestTitle": "🎯 Penetration testing",
+      "services.pentestDesc": "Hands-on testing of web apps, APIs, and networks again
